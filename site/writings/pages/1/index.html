@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/jpg" href="../../../assets/favicon.JPG" />
+    <title>livensmi1e</title>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+    <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css" />
+    <script src="../../../assets/script.js" defer></script>
+  </head>
+  <body data-page="writings/pages/1">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../../misc/">/misc</a></li>
+      </ul>
+    </header>
+    <div><hr class="divider" /></div>
+    <section class="hero">
+      <p class="hero__title">~ My memories, my journey ~</p>
+      <p class="hero__description">
+        Welcome! I share my learning journey, images, beside my other
+        <a href="https://placetohidee.blogspot.com" target="_blank">cute blog</a
+        >.
+      </p>
+      <div class="hero__quote">
+        <p class="quote">
+          <span class="quote__head"
+            >&#x201C;Good morning, and in case I don't see ya,</span
+          >
+          <span class="quote__tail">
+            good afternoon, good evening, and good night.&#x201D;</span
+          >
+        </p>
+        <p class="quote__author">&mdash; Truman</p>
+      </div>
+      <div class="hero__music">
+        <button class="music__btn" id="playBtn" aria-label="Play">></button>
+        <input
+          type="range"
+          id="progress"
+          value="0"
+          step="0.1"
+          min="0"
+          class="music__progress"
+        />
+        <span class="music__time">
+          <span id="current">0</span> <span class="music__divider">/</span>
+          <span id="duration">0</span>
+        </span>
+        <audio
+          id="audio"
+          src="../../../assets/country-roads-john-denver.mp3"
+        ></audio>
+        |
+        <p>
+          <a
+            href="https://www.youtube.com/watch?v=1vrEljMfXYo&list=RDV1bFr2SWP1I&index=4"
+            target="_blank"
+            >by John Denver</a
+          >
+        </p>
+      </div>
+    </section>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a
+          href="../../../writings/software-engineer-lecture-given-by-mr-rob-pike"
+        >
+          [wip] Software engineer lecture given by Mr. Rob Pike
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>21 Feb 2026</span> <span>|</span> <span>10:18 PM</span>
+      </div>
+      <p class="preview__text"></p>
+      <p class="rm__link">
+        <a
+          href="../../../writings/software-engineer-lecture-given-by-mr-rob-pike"
+          >Read?</a
+        >
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/making-awesome-music-player">
+          Awesome music player
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>20 Feb 2026</span> <span>|</span> <span>16:20 PM</span>
+      </div>
+      <p class="preview__text">
+        With the help of LLM, I have an awesome music player sits on the front
+        of my website, playing Country Road by John Denver.
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/making-awesome-music-player">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/homelab-is-cool-isnt-it">
+          Homelab is cool, isn&#39;t it?
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>18 Feb 2026</span> <span>|</span> <span>10:37 PM</span>
+      </div>
+      <p class="preview__text"></p>
+      <p class="rm__link">
+        <a href="../../../writings/homelab-is-cool-isnt-it">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/moving-from-echo-to-net-http">
+          Moving from Echo framework to net/http standard library in Go
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>18 Feb 2026</span> <span>|</span> <span>10:37 PM</span>
+      </div>
+      <p class="preview__text">
+        I realised that I know nothing about Go standard libraries, so I try not
+        to use external frameworks and write code using as much standard
+        libraries as possible to understand what other people say `Go std libs
+        are powerful`
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/moving-from-echo-to-net-http">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/6-months-with-aws">
+          [wip] 6 months with AWS
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>27 Sept 2025</span> <span>|</span> <span>20:13 PM</span>
+      </div>
+      <p class="preview__text">
+        For the past 6 months, I have had a chance to learn/work with AWS, my
+        first cloud provider platform. Note that I am not favor of this infra or
+        another like GCP, Azure. I just note for myself (and probably you) on
+        using AWS, things I have learned. I guess the valuable point after
+        reading this article is general concepts, ideas on cloud environments.
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/6-months-with-aws">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/write-finite-state-machine">
+          Learn how to implement finite state machine
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>31 Mar 2025</span> <span>|</span> <span>10:10 AM</span>
+      </div>
+      <p class="preview__text">
+        Finite state machine is an interesting concept, I learned long ago but
+        only in theory. Now I have chance to actually explore how it can be
+        implemented.
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/write-finite-state-machine">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/learn-to-write-lexer-and-parser">
+          Learn to write simple JSON lexer and parer
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>23 Mar 2025</span> <span>|</span> <span>09:30 AM</span>
+      </div>
+      <p class="preview__text">
+        My note of learning how to implement incomplete json lexer, parser.
+        Everything I write here is just for myself.
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/learn-to-write-lexer-and-parser">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/note-on-working-with-mqtt-mosquitto">
+          Setup mqtt broker Mosquitto
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>16 Mar 2025</span> <span>|</span> <span>10:43 PM</span>
+      </div>
+      <p class="preview__text"></p>
+      <p class="rm__link">
+        <a href="../../../writings/note-on-working-with-mqtt-mosquitto"
+          >Read?</a
+        >
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/first-experience-got-hacked">
+          My first time got Ransom Attack
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>16 Mar 2025</span> <span>|</span> <span>10:36 PM</span>
+      </div>
+      <p class="preview__text">
+        My database data being deleted and hacker want me to pay money to get
+        back data
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/first-experience-got-hacked">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <article class="preview">
+      <h3 class="preview__title">
+        <a href="../../../writings/start-ssh-agent-on-pwd">
+          Basic SSH Agent on Powershell
+        </a>
+      </h3>
+      <div class="preview__meta">
+        <span>16 Feb 2025</span> <span>|</span> <span>10:59 PM</span>
+      </div>
+      <p class="preview__text">
+        These are my notes to use ssh agent on powershell because I need agent
+        forward feature when use ssh
+      </p>
+      <p class="rm__link">
+        <a href="../../../writings/start-ssh-agent-on-pwd">Read?</a>
+      </p>
+    </article>
+    <div><hr class="divider" /></div>
+    <section class="paginator">
+      <a class="paginator__nav paginator__nav--disable"> <span>Prev</span> </a>
+      <span>1 / 2</span>
+      <a href="../../../writings/pages/2" class="paginator__nav">
+        <span>Next</span>
+      </a>
+    </section>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span> <a href="https://github.com/livensmi1e/space">/github</a> </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

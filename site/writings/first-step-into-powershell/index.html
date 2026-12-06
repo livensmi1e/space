@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="I need to clean temp files quicker
+and makes powershell looks more interesting without using Oh My Posh
+module" />
+    <title>My first step in using Powershell | livensmi1e</title>
+    <link rel="icon" href="../../assets/favicon.JPG" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+        <style>
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+          color: #aaaaaa;
+        }
+      pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+      code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+      code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+      code span.at { color: #7d9029; } /* Attribute */
+      code span.bn { color: #40a070; } /* BaseN */
+      code span.bu { color: #008000; } /* BuiltIn */
+      code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+      code span.ch { color: #4070a0; } /* Char */
+      code span.cn { color: #880000; } /* Constant */
+      code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+      code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+      code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+      code span.dt { color: #902000; } /* DataType */
+      code span.dv { color: #40a070; } /* DecVal */
+      code span.er { color: #ff0000; font-weight: bold; } /* Error */
+      code span.ex { } /* Extension */
+      code span.fl { color: #40a070; } /* Float */
+      code span.fu { color: #06287e; } /* Function */
+      code span.im { color: #008000; font-weight: bold; } /* Import */
+      code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+      code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+      code span.op { color: #666666; } /* Operator */
+      code span.ot { color: #007020; } /* Other */
+      code span.pp { color: #bc7a00; } /* Preprocessor */
+      code span.sc { color: #4070a0; } /* SpecialChar */
+      code span.ss { color: #bb6688; } /* SpecialString */
+      code span.st { color: #4070a0; } /* String */
+      code span.va { color: #19177c; } /* Variable */
+      code span.vs { color: #4070a0; } /* VerbatimString */
+      code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    </style>
+     
+    <script src="../../assets/script.js" defer></script>
+  </head>
+  <body data-page="post">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
+      </ul>
+    </header>
+
+    <div><hr class="divider" /></div>
+    <main class="markdown">
+      <h1 class="markdown__title">My first step in using Powershell</h1>
+      <div class="markdown__meta">
+        <span>Written at:</span><span>2025-01-28</span><span>|</span
+        ><span>09:50 AM</span>
+      </div>
+      <p class="markdown__desc">I need to clean temp files quicker and
+makes powershell looks more interesting without using Oh My Posh
+module</p>
+            <details>
+        <summary>Table of Contents</summary>
+        <ul>
+        <li><a href="#context" id="toc-context">Context</a></li>
+        <li><a href="#imagination-vs-reality"
+        id="toc-imagination-vs-reality">Imagination vs Reality</a></li>
+        <li><a href="#learned" id="toc-learned">Learned</a></li>
+        <li><a href="#styling" id="toc-styling">Styling</a></li>
+        <li><a href="#refs" id="toc-refs">Refs</a></li>
+        </ul>
+      </details>
+       <h2 id="context">Context</h2>
+<p>I have just reset my computer, so I need a way to control my storage.
+I found that temp files, and cache files during using go, yarn,… are
+main source of storage that always take 1 or 2 gigs per day. Having
+found that, I decided to learn a little bit of Powershell to automate
+the task.</p>
+<h2 id="imagination-vs-reality">Imagination vs Reality</h2>
+<p>I imagined that the script I will create would be professional, with
+options, argument. After messing around, my finale script looks like
+this:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cl</span> <span class="pp">[-</span><span class="ss">All</span><span class="pp">]</span></span></code></pre></div>
+<p>Simple as that, the command clears temp files in <code>%TEMP%</code>
+folder by default, and skip any warning. If <code>-All</code> option
+specified, it cleans cache file of Go, Yarn, Python,…</p>
+<h2 id="learned">Learned</h2>
+<p>Most of the script is created by monica.im AI. I ask the AI to
+suggest and improvement, design pattern. It gived my the
+<code>command pattern</code> and <code>factory pattern</code>, which
+stores all the cache clearing commands for each language in a hashmap
+and enumerate over it.</p>
+<p>I also learned about restart the powershell to takes effect using
+<code>. %profile</code>, some basic control syntax and cmdlets like
+<code>Get-Children, Remove-Item, Copy-Item</code></p>
+<h2 id="styling">Styling</h2>
+<p>After finishing my initial plan, I want something more, some thing
+fancier. So I googled “How to make powershell looks like unix bash” and
+read the docs about customization.</p>
+<p>You need to overwrite the <code>prompt</code> function in
+<code>%profile%</code> script.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> prompt <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">$path</span> <span class="op">=</span> <span class="va">$ExecutionContext</span><span class="op">.</span><span class="fu">SessionState</span><span class="op">.</span><span class="fu">Path</span><span class="op">.</span><span class="fu">CurrentLocation</span><span class="op">.</span><span class="fu">Path</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$path</span> <span class="op">=</span> <span class="va">$path</span><span class="op">.</span><span class="fu">Replace</span><span class="op">(</span><span class="va">$HOME</span><span class="op">,</span> <span class="st">&quot;~&quot;</span><span class="op">).</span><span class="fu">Replace</span><span class="op">(</span><span class="st">&quot;\&quot;</span><span class="op">,</span> <span class="st">&quot;/&quot;</span><span class="op">).</span><span class="fu">toLower</span><span class="op">()</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$context</span> <span class="op">=</span> <span class="st">&quot;livensmi1e@&quot;</span> <span class="op">+</span> <span class="va">$env</span><span class="op">:</span><span class="va">COMPUTERNAME</span><span class="op">.</span><span class="fu">toLower</span><span class="op">()</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Write-Host</span> <span class="va">$context</span> <span class="op">-</span>NoNewline <span class="op">-</span>ForegroundColor Green</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Write-Host</span> <span class="st">&quot;:&quot;</span> <span class="op">-</span>NoNewline</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Write-Host</span> <span class="va">$path</span> <span class="op">-</span>NoNewline <span class="op">-</span>ForegroundColor Blue</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;$ &quot;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>If we don’t return <code>"$ "</code> and just write to host, then by
+default, powershell will return <code>"PS&gt; "</code>. Now it looks
+almost exacly the unix bash.</p>
+<p>Here is the result.</p>
+<p><img src="../../assets/images/writings/result-1.png"
+alt="Mimic bash appearance" /></p>
+<h2 id="refs">Refs</h2>
+<ul>
+<li><a
+href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_prompts?view=powershell-7.5">Powershell
+Prompt Docs</a></li>
+<li><a
+href="https://yetanotherchris.dev/2017-02-23-change-your-powershell-prompt-to-look-like-bash/">Change
+your Powershell prompt to look like bash</a></li>
+<li><a
+href="https://github.com/livensmi1e/scripts/tree/main/powershell">Github
+Repository</a></li>
+</ul>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="livensmi1e/space"
+        data-repo-id="R_kgDONjwlNQ"
+        data-category-id="DIC_kwDONjwlNc4C2rAt"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </main>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span>
+          <a href="https://github.com/livensmi1e/space">/github</a>
+        </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

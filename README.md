@@ -1,4 +1,68 @@
-Blog website I and ChatGPT write in free time :)
+# space
+
+A static personal blog: Markdown, Pandoc, one shell script, plain HTML/CSS/JS.
+The complete published website lives in `site/` and is committed to Git.
+
+## Requirements
+
+- Bash and Pandoc 3.14 or newer for writing and building articles.
+- Python 3 only for the optional local preview server.
+- Install Pandoc using your package manager or https://pandoc.org/installing.html.
+- No npm packages, framework, or production runtime is required.
+
+## Write
+
+```sh
+./space.sh new my-new-post
+# Edit posts/my-new-post.md in your preferred editor.
+./space.sh build my-new-post
+./space.sh serve
+```
+
+Open http://127.0.0.1:8000. Add the article link manually to `site/index.html`,
+`site/archive.html`, and `site/writings/index.html` as needed.
+Existing pagination pages are maintained by hand.
+
+Each Markdown file has YAML frontmatter: `title`, `date`, and `description`.
+Existing `time`, `tags`, and `isDraft` metadata are preserved. Building is explicit:
+`isDraft` does not prevent publication, so only build articles you want to publish.
+Use headings, fenced code blocks, tables, `$inline math$`, and `$$display math$$`.
+The template creates the table of contents automatically.
+Article filenames become `/writings/<filename>/` URLs.
+Lists can follow a paragraph without a blank line. Give code fences a supported
+language such as `html`, `js`, or `go`; unsupported languages remain plain code.
+All code blocks share the same background and scroll horizontally when needed.
+
+## Maintain
+
+- `posts/`: article source; edit these rather than generated article HTML.
+- `template.html`: article layout; run `./space.sh build-all` after changing it.
+- `site/index.html`, `site/archive.html`, and other static pages: edit directly.
+- `site/assets/style.css`: original styles consolidated into one stylesheet.
+- `site/assets/script.js`: menu and audio controls.
+- `site/assets/gallery.js`: PhotoSwipe initialization, loaded only by galleries.
+- `site/assets/vendor/`: local KaTeX and PhotoSwipe distributions and licenses.
+- `site/assets/images/`: article images and original gallery photographs.
+
+Article images use `../../assets/images/writings/<name>` paths. Relative links
+support both domain-root deployment and a subdirectory such as `/space/`.
+Pandoc highlights code during compilation. KaTeX formats equations in the browser;
+article text, code, and the table of contents work without JavaScript.
+Equation source remains visible when JavaScript is disabled.
+
+Layout, colors, typography, and responsive rules are retained from the old site.
+Pandoc's highlighter differs from Shiki, so individual token colors can differ.
+Original gallery photos are served directly; no image optimization pipeline runs.
+Giscus is loaded directly on article pages, without React.
+
+## Publish
+
+Commit the Markdown, generated HTML, and assets. Upload `site/` to any static host.
+GitHub Actions publishes committed HTML without a build. Docker serves the same
+directory using the existing nginx TLS configuration.
+Rebuild articles before committing changes to their sources.
+
+`vanilla-design.md` is the shared project plan and implementation checklist.
 
 ```
 1. Đọc file .md

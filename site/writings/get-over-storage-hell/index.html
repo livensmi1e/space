@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="My C Drive becomes red over the
+past 3 months and I now finally solve it by resetting :)" />
+    <title>How I get over storage hell | livensmi1e</title>
+    <link rel="icon" href="../../assets/favicon.JPG" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+        <style>
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+          color: #aaaaaa;
+        }
+      pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+      code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+      code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+      code span.at { color: #7d9029; } /* Attribute */
+      code span.bn { color: #40a070; } /* BaseN */
+      code span.bu { color: #008000; } /* BuiltIn */
+      code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+      code span.ch { color: #4070a0; } /* Char */
+      code span.cn { color: #880000; } /* Constant */
+      code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+      code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+      code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+      code span.dt { color: #902000; } /* DataType */
+      code span.dv { color: #40a070; } /* DecVal */
+      code span.er { color: #ff0000; font-weight: bold; } /* Error */
+      code span.ex { } /* Extension */
+      code span.fl { color: #40a070; } /* Float */
+      code span.fu { color: #06287e; } /* Function */
+      code span.im { color: #008000; font-weight: bold; } /* Import */
+      code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+      code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+      code span.op { color: #666666; } /* Operator */
+      code span.ot { color: #007020; } /* Other */
+      code span.pp { color: #bc7a00; } /* Preprocessor */
+      code span.sc { color: #4070a0; } /* SpecialChar */
+      code span.ss { color: #bb6688; } /* SpecialString */
+      code span.st { color: #4070a0; } /* String */
+      code span.va { color: #19177c; } /* Variable */
+      code span.vs { color: #4070a0; } /* VerbatimString */
+      code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    </style>
+     
+    <script src="../../assets/script.js" defer></script>
+  </head>
+  <body data-page="post">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
+      </ul>
+    </header>
+
+    <div><hr class="divider" /></div>
+    <main class="markdown">
+      <h1 class="markdown__title">How I get over storage hell</h1>
+      <div class="markdown__meta">
+        <span>Written at:</span><span>2025-01-24</span><span>|</span
+        ><span>10:10 AM</span>
+      </div>
+      <p class="markdown__desc">My C Drive becomes red over the past 3
+months and I now finally solve it by resetting :)</p>
+            <details>
+        <summary>Table of Contents</summary>
+        <ul>
+        <li><a href="#backup-plan" id="toc-backup-plan">Backup
+        plan</a></li>
+        <li><a href="#reset-phase" id="toc-reset-phase">Reset
+        phase</a></li>
+        <li><a href="#recovery-phase" id="toc-recovery-phase">Recovery
+        phase</a></li>
+        <li><a href="#application" id="toc-application">Application</a>
+        <ul>
+        <li><a href="#docker-desktop" id="toc-docker-desktop">Docker
+        Desktop</a></li>
+        <li><a href="#zalo" id="toc-zalo">Zalo</a></li>
+        <li><a href="#vscode" id="toc-vscode">VSCode</a></li>
+        </ul></li>
+        <li><a href="#environment" id="toc-environment">Environment</a>
+        <ul>
+        <li><a href="#msys2" id="toc-msys2">MSYS2</a></li>
+        <li><a href="#python" id="toc-python">Python</a></li>
+        <li><a href="#go" id="toc-go">Go</a></li>
+        <li><a href="#php" id="toc-php">PHP</a></li>
+        <li><a href="#nodejs" id="toc-nodejs">NodeJs</a></li>
+        <li><a href="#git" id="toc-git">Git</a></li>
+        </ul></li>
+        <li><a href="#result" id="toc-result">Result</a></li>
+        </ul>
+      </details>
+       <h2 id="backup-plan">Backup plan</h2>
+<p>First, I needed to do the backup. I transferred all important
+<strong>files</strong> into my 1T hard drive. Then I listed all the
+<strong>environments</strong> and <strong>applications</strong> I need
+to install after resetting. As I haven’t has any experience before, all
+I did is just doing in the hope of success.</p>
+<h2 id="reset-phase">Reset phase</h2>
+<p>Then it took me a while to figure out how to reset computer. I found
+out something interesting here. When reseting, Windows doesn’t remove
+old os image, instead it downloads new image, moving the current os
+image into a folder called <code>windows.old</code>. The new image takes
+up to 5 GB, but at the current time I reset, my C drive only had 2 GB
+left. I had no choice, only deleting every applications in fear, doing
+so free up 3 more gigs. So the reset started.</p>
+<p>It took quite long time, but finally done. The UI of init the new
+windows really made my excited. After going through the setup steps, I
+got into the computer for the first time.</p>
+<h2 id="recovery-phase">Recovery phase</h2>
+<p>As I mentions, I needed to recover 3 main things: data, application
+and dev environment.</p>
+<p>Here is exacly my memor:</p>
+<blockquote>
+<p>Việc cần làm sau khi reset window</p>
+<ul>
+<li>Chuyển Download sang ổ D</li>
+<li>Tăng font size</li>
+<li>Tải apps</li>
+<li>Setup môi trường dev</li>
+<li>Fix vụ touchpad</li>
+<li>Login web apps - bookmark bar</li>
+<li>Thiết kế phương án lưu file</li>
+<li>Setup vscode</li>
+<li>Liên kết git và github</li>
+<li>ssh config</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>App</p>
+<ul>
+<li>Docker Deskop</li>
+<li>Vscode</li>
+<li>Cisco pt</li>
+<li>Figma</li>
+<li>Obsidian</li>
+<li>Wireguard</li>
+<li>Zalo</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>Environment</p>
+<ul>
+<li>MSSY2</li>
+<li>Node</li>
+<li>Go</li>
+<li>PHP</li>
+<li>Antlr</li>
+<li>Java</li>
+<li>Python</li>
+<li>Git</li>
+<li>WSL</li>
+</ul>
+</blockquote>
+<p>I have learned how to extend the C drive. First, go the
+<code>Disk Management</code>, delete the D drive that stays next to C
+drive. Then extend the C drive. I chose to give it 50 gigs more. Then
+make new drive and name it D. So now, my C drive capacity is 147 gigs
+and D is 90 gigs. Awesome!</p>
+<p>The next step is installing applications. I carefully inspect the
+StackOverFlow forum, documentations to make sure that I can change the
+installation folder into D drive. My D drive now will be divided as:</p>
+<ul>
+<li>dev: as it name</li>
+<li>env: storing the binary execution files.</li>
+<li>apps: storing the installation of applications.</li>
+</ul>
+<p>Now let’s move to experiement installing these. I only list some that
+suck me and I have learned new things, the rest is kind of easy to
+do.</p>
+<h2 id="application">Application</h2>
+<p>The one that sucked me most is Docker Desktop.</p>
+<h3 id="docker-desktop">Docker Desktop</h3>
+<p>This part is interesting. First, I have used wsl2 before with Ubuntu
+distro but I know nothing about it. This is the chance I gets into it a
+bit (just very little).</p>
+<p>As I understand, Docker Desktop on Windows need a Linux environmnet
+to run containers on. There are two main way of doing so, using Hyper-V
+and WSL. First former is old and not recommended, the latter is
+recommended and of course, I do the latter. It seems that is the only
+way I can do.</p>
+<p>At the beginning, WSL is available (I mean command <code>wsl</code>)
+but there is no Linux distro yet. I has to download Linux distro from
+the internet. This section, I follow a life saving blog post.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-WebRequest</span> <span class="op">-</span>Uri https<span class="op">://</span>aka<span class="op">.</span><span class="fu">ms</span><span class="op">/</span>wslubuntu2004 <span class="op">-</span>OutFile Ubuntu<span class="op">.</span><span class="fu">appx</span> <span class="op">-</span>UseBasicParsing</span></code></pre></div>
+<p>I don’t know why the downloading took so much time (not my internet
+quality), it seems that the download host has throtted it.</p>
+<p>After executing this command, I had a <code>.appx</code> folder, so
+changed to <code>.zip</code> and unzipped it.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">move</span> <span class="op">.</span>\Ubuntu<span class="op">.</span><span class="fu">appx</span> <span class="op">.</span>\Ubuntu<span class="op">.</span><span class="fu">zip</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Expand-Archive <span class="op">.</span>\Ubuntu<span class="op">.</span><span class="fu">zip</span></span></code></pre></div>
+<p>Then if we run <code>Ubuntu2004.exe</code>, it will does the
+installation right the its locaion, creating the <code>ext4</code>. This
+will automatically inform wsl, so no need to register the distro.</p>
+<p>Doing some more fancy commands to ensure:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">-</span>l <span class="op">-</span>all</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">-</span>s Ubuntu</span></code></pre></div>
+<p>So now, I can call <code>wsl</code> to use Ubuntu. Now I installed
+Docker Desktop. If we double click the install.exe, it won’t allow us to
+choose installation folder, so according to the docs, I had to use
+cmd.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">start</span> <span class="at">/w</span> <span class="st">&quot;&quot;</span> <span class="st">&quot;Docker Desktop Installer.exe&quot;</span> install -<span class="at">-wsl-default-data-root</span>=<span class="kw">&lt;</span>path<span class="kw">&gt;</span> --installation-dir=<span class="kw">&lt;</span>path<span class="kw">&gt;</span></span></code></pre></div>
+<p>The wsl-default-data-root will result in location for storing the
+<code>docker-desktop</code>, <code>docker-desktop-data</code> and
+<code>ubuntu</code>. One thing I don’t understand is <em>what is
+difference between these</em>?</p>
+<h3 id="zalo">Zalo</h3>
+<p>Zalo does not allow choosing folder, so the only thing I can do is
+moving ZaloPC folder (located in
+<code>%USERPROFILE%/AppData/Local</code>) to D drive and then created
+symlink in cmd:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mklink</span> /j %USERPROFILE%<span class="dt">\A</span>ppData<span class="dt">\L</span>ocal<span class="dt">\Z</span>aloPC D:<span class="dt">\a</span>pps<span class="dt">\z</span>alo<span class="dt">\Z</span>alo</span></code></pre></div>
+<p>Doing so let the apps still access the origin folder but the actual
+data is stored on new location. Nice to learn this trick.</p>
+<h3 id="vscode">VSCode</h3>
+<p>VSCode let us choose installation folder but the extensions source
+code is still kept on C drive, at <code>%USERPROFILE%\.vscode</code>. So
+I apply the above trick again.</p>
+<p>One thing I don’t understand is: according to VSCode docs, we can
+change the extensions root folder by command:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code.exe</span> <span class="at">--extensions-dir</span> <span class="st">&quot;D:\apps\vscode\extensions&quot;</span></span></code></pre></div>
+<p>Unfortunately, nothing changed. I need the answer.</p>
+<h2 id="environment">Environment</h2>
+<h3 id="msys2">MSYS2</h3>
+<p>This will give me the gcc, g++ compiler for C/C++ and other useful
+commands. The docs written really clear so I will skip the installation
+part. One thing to point out is my first intention is to use this for
+python and pip, but I cannot run pip, I really don’t understand why
+there is no <code>pip.exe</code> in the <code>usr/bin</code>.</p>
+<p>And it seems that gcc can compile cpp file.</p>
+<h3 id="python">Python</h3>
+<p>I choose to install on GUI, so as to ensure I can choose location.
+The env path for python is <code>python/3.12.8</code> and for pip is
+<code>python/3.12.8/Scripts</code>.</p>
+<h3 id="go">Go</h3>
+<p>Go let us choose install folder. But one thing here is
+<code>GOPATH</code> env variable. By default, it is under
+<code>%USERPROFILE/go</code> but I move it out of C drive. <em>I dont
+understand what it is, how it is used</em>.</p>
+<h3 id="php">PHP</h3>
+<p>First time installing this failed because it says runtime.vdc is not
+suitable. I tried to fix by install another verson but does not works.
+Finally I download another C++ Runtime Distributable 2015-2022 and it
+works. <em>Even don’t understand what that is</em>.</p>
+<h3 id="nodejs">NodeJs</h3>
+<p>Hmm, on thing to note is running <code>npm</code> is now allow. Why?
+Because the ExecutionPolicy on Powershell is strict and it does not
+allow exec any supicous script. So after reading the docs and ask
+ChatGPT, the safe option is to switch to RemoteSigned.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Set-ExecutionPolicy</span> <span class="op">-</span>ExecutionPolicy RemoteSigned</span></code></pre></div>
+<h3 id="git">Git</h3>
+<p>Install Git is easy but one thing is a black box for me is connect it
+to Github Account. Now I know that there is 3 way to connect git to
+github</p>
+<ul>
+<li>Password based (Stopped since 2021)</li>
+<li>SSH</li>
+<li>Access token</li>
+</ul>
+<p>I chose SSH. because I have backup the <code>.ssh</code> folder so
+the key pair is still there. I just need to put it into
+<code>%USERPROFILE%</code> and everything works fine (also put the
+public key on Github). From now on, every private repo I has to clone
+via SSH.</p>
+<p>Fancy command to test auth status:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-T</span> git@github.com</span></code></pre></div>
+<h2 id="result">Result</h2>
+<p><img src="../../assets/images/writings/result.png"
+alt="Result of setup environment" /></p>
+<p>So many questions but I have learned a lot. Ah, and one more thing,
+the touchpad works well. Because of this event, I know the it ’s not
+physically damaged, the root is error in driver I2C HID Driver.</p>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="livensmi1e/space"
+        data-repo-id="R_kgDONjwlNQ"
+        data-category-id="DIC_kwDONjwlNc4C2rAt"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </main>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span>
+          <a href="https://github.com/livensmi1e/space">/github</a>
+        </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

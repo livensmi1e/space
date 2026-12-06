@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="My database data being deleted and
+hacker want me to pay money to get back data" />
+    <title>My first time got Ransom Attack | livensmi1e</title>
+    <link rel="icon" href="../../assets/favicon.JPG" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+     
+    <script src="../../assets/script.js" defer></script>
+  </head>
+  <body data-page="post">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
+      </ul>
+    </header>
+
+    <div><hr class="divider" /></div>
+    <main class="markdown">
+      <h1 class="markdown__title">My first time got Ransom Attack</h1>
+      <div class="markdown__meta">
+        <span>Written at:</span><span>2025-03-16</span><span>|</span
+        ><span>10:36 PM</span>
+      </div>
+      <p class="markdown__desc">My database data being deleted and
+hacker want me to pay money to get back data</p>
+            <details>
+        <summary>Table of Contents</summary>
+        <ul>
+        <li><a href="#story" id="toc-story">Story</a></li>
+        <li><a href="#how-i-mitigate" id="toc-how-i-mitigate">How I
+        mitigate</a></li>
+        <li><a href="#what-i-learn" id="toc-what-i-learn">What I
+        learn</a></li>
+        </ul>
+      </details>
+       <h2 id="story">Story</h2>
+<p>Recently, I have a project that need use docker to deploy. I use
+docker compose to host three service, one of them is postgres
+container.</p>
+<p>After testing with Swagger to ensure api works correctly, i sent
+swagger docs to my team. But after a day, all the data disappeared. I
+had no idea what is going on. I have no experience, no doubt, just a
+litle wonder. Then, I just ssh to server and deployed again. Everythin
+works fine until this happened again.</p>
+<p>This time, I decided to figure out why. I prompted GPT to give me
+some commands in postgres to check relations, database. I after doing
+<code>\l</code>, which lists all current database in postgres, I found
+this:</p>
+<p><img src="../../assets/images/writings/listing-db.png"
+alt="listing database result" /></p>
+<p>Myself like: what the heck. Then I selected this database
+<code>\c readme_to_recover</code> and <code>\dt</code> to check any
+relations. And voila!</p>
+<p><img src="../../assets/images/writings/dt.png"
+alt="readme relation" /></p>
+<p>I cannot wait. I was very excited. This is the content of this
+relation:</p>
+<p><img src="../../assets/images/writings/hacked.png"
+alt="got hacked" /></p>
+<p>This is like i am being a bilianare, very very excited. 0.0053 BTC =
+11,490,237.42 Vietnamese Dong at that time :)</p>
+<h2 id="how-i-mitigate">How I mitigate</h2>
+<p>First, I changed the default username and password of postgres db
+container. Then I removed the bind port line in docker compose. Finally,
+I delete this server instance and create a new one from Digital
+Ocean.</p>
+<h2 id="what-i-learn">What I learn</h2>
+<p>Experts would say I am stupid. Yes, but who cares. I have learned a
+lot from this experience. I want to write on here to remind myself.</p>
+<ul>
+<li>Use secure password, always</li>
+<li>Check port carefully when binding port in docker compose, as it will
+override the rule in ufw.</li>
+</ul>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="livensmi1e/space"
+        data-repo-id="R_kgDONjwlNQ"
+        data-category-id="DIC_kwDONjwlNc4C2rAt"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </main>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span>
+          <a href="https://github.com/livensmi1e/space">/github</a>
+        </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

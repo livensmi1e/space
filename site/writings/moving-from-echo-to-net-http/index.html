@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="I realised that I know nothing
+about Go standard libraries, so I try not to use external frameworks and
+write code using as much standard libraries as possible to understand
+what other people say <code>Go std libs are powerful</code>" />
+    <title>Moving from Echo framework to net/http standard library in
+Go | livensmi1e</title>
+    <link rel="icon" href="../../assets/favicon.JPG" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+        <style>
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+          color: #aaaaaa;
+        }
+      pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+      code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+      code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+      code span.at { color: #7d9029; } /* Attribute */
+      code span.bn { color: #40a070; } /* BaseN */
+      code span.bu { color: #008000; } /* BuiltIn */
+      code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+      code span.ch { color: #4070a0; } /* Char */
+      code span.cn { color: #880000; } /* Constant */
+      code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+      code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+      code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+      code span.dt { color: #902000; } /* DataType */
+      code span.dv { color: #40a070; } /* DecVal */
+      code span.er { color: #ff0000; font-weight: bold; } /* Error */
+      code span.ex { } /* Extension */
+      code span.fl { color: #40a070; } /* Float */
+      code span.fu { color: #06287e; } /* Function */
+      code span.im { color: #008000; font-weight: bold; } /* Import */
+      code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+      code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+      code span.op { color: #666666; } /* Operator */
+      code span.ot { color: #007020; } /* Other */
+      code span.pp { color: #bc7a00; } /* Preprocessor */
+      code span.sc { color: #4070a0; } /* SpecialChar */
+      code span.ss { color: #bb6688; } /* SpecialString */
+      code span.st { color: #4070a0; } /* String */
+      code span.va { color: #19177c; } /* Variable */
+      code span.vs { color: #4070a0; } /* VerbatimString */
+      code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    </style>
+     
+    <script src="../../assets/script.js" defer></script>
+  </head>
+  <body data-page="post">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
+      </ul>
+    </header>
+
+    <div><hr class="divider" /></div>
+    <main class="markdown">
+      <h1 class="markdown__title">Moving from Echo framework to net/http
+standard library in Go</h1>
+      <div class="markdown__meta">
+        <span>Written at:</span><span>2026-02-18</span><span>|</span
+        ><span>10:37 PM</span>
+      </div>
+      <p class="markdown__desc">I realised that I know nothing about Go
+standard libraries, so I try not to use external frameworks and write
+code using as much standard libraries as possible to understand what
+other people say <code>Go std libs are powerful</code></p>
+            <details>
+        <summary>Table of Contents</summary>
+        <ul>
+        <li><a href="#why" id="toc-why">Why</a></li>
+        <li><a href="#difficulties"
+        id="toc-difficulties">Difficulties</a></li>
+        <li><a href="#handlers" id="toc-handlers">Handlers</a></li>
+        <li><a href="#magic" id="toc-magic">Magic</a></li>
+        <li><a href="#future-learnings" id="toc-future-learnings">Future
+        learnings</a></li>
+        <li><a href="#resources" id="toc-resources">Resources</a></li>
+        </ul>
+      </details>
+       <h2 id="why">Why</h2>
+<p>My first experience with backend development in Go is with Echo. It
+is great. But the downside is I understand nothing about the internal
+things. Because every web framework in go depends on net/http, so I
+thinked maybe I should learn net/http.</p>
+<p>This article only covers the server side of the package,
+<code>net/http</code> also contains code for client side to make
+request.</p>
+<h2 id="difficulties">Difficulties</h2>
+<p>There are serveral challenges, first is what is ServeMux, then what
+is the different between Handle and HandleFunc, also how to group api
+routes. My buddy gpt and gemini does a great job guiding me.</p>
+<h2 id="handlers">Handlers</h2>
+<p>Handler is a simple interface defines method to serve http content
+when a pattern is reached:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Handler <span class="kw">interface</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    ServeHTTP<span class="op">(</span>ResponseWriter<span class="op">,</span> <span class="op">*</span>Request<span class="op">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>What is <code>ServeMux</code>? It is kind of a multiplexer that save
+routes as a tree structure, match the requested route and call
+approriate handler function.</p>
+<p>We can create new <code>ServeMux</code> or use a default one from the
+library.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Internal struct</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> ServeMux <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    mu     sync<span class="op">.</span>RWMutex</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    tree   routingNode <span class="co">// Routing tree</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    index  routingIndex</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    mux121 serveMux121 <span class="co">// I don&#39;t understand yet</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>On this <code>ServeMux</code>, we can register routes with a handler
+function called <code>HandleFunc</code>. A route is defined with path
+and method, which can be used with path parameter.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> <span class="op">(</span>h <span class="op">*</span>apiHandler<span class="op">)</span> RegisterRoutes<span class="op">(</span>mux <span class="op">*</span>http<span class="op">.</span>ServeMux<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    apiMux <span class="op">:=</span> http<span class="op">.</span>NewServeMux<span class="op">()</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>HandleFunc<span class="op">(</span><span class="st">&quot;GET /example&quot;</span><span class="op">,</span> h<span class="op">.</span>helloWorld<span class="op">)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>HandleFunc<span class="op">(</span><span class="st">&quot;GET /error&quot;</span><span class="op">,</span> h<span class="op">.</span>giveError<span class="op">)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>HandleFunc<span class="op">(</span><span class="st">&quot;POST /auth/register&quot;</span><span class="op">,</span> h<span class="op">.</span>register<span class="op">)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>HandleFunc<span class="op">(</span><span class="st">&quot;POST /auth/login&quot;</span><span class="op">,</span> h<span class="op">.</span>login<span class="op">)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;POST /auth/refresh&quot;</span><span class="op">,</span> http<span class="op">.</span>HandlerFunc<span class="op">(</span>h<span class="op">.</span>refresh<span class="op">))</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;POST /auth/logout&quot;</span><span class="op">,</span> h<span class="op">.</span>authorize<span class="op">(</span>http<span class="op">.</span>HandlerFunc<span class="op">(</span>h<span class="op">.</span>logout<span class="op">)))</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    apiMux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;GET /me&quot;</span><span class="op">,</span> h<span class="op">.</span>authorize<span class="op">(</span>http<span class="op">.</span>HandlerFunc<span class="op">(</span>h<span class="op">.</span>me<span class="op">)))</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    mux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;/api/&quot;</span><span class="op">,</span> http<span class="op">.</span>StripPrefix<span class="op">(</span><span class="st">&quot;/api&quot;</span><span class="op">,</span> apiMux<span class="op">))</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    mux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;/docs/&quot;</span><span class="op">,</span> httpSwagger<span class="op">.</span>WrapHandler<span class="op">)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>In the above code, we have a mux as an argument, we define a inner
+mux to handle the app route and then wrap these routes into
+<code>/api</code> route. We can do this nesting because
+<code>mux.Handle</code> accept a <code>Handler</code> interface and the
+mux is basically a <code>Handler</code>.</p>
+<p>A handler function is a function that have this signature:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> HandlerFunc <span class="kw">func</span><span class="op">(</span>ResponseWriter<span class="op">,</span> <span class="op">*</span>Request<span class="op">)</span></span></code></pre></div>
+<p>So the function <code>helloWorld</code> registered to the mux looks
+like this:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> <span class="op">(</span>h <span class="op">*</span>apiHandler<span class="op">)</span> helloWorld<span class="op">(</span>w http<span class="op">.</span>ResponseWriter<span class="op">,</span> r <span class="op">*</span>http<span class="op">.</span>Request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    respondSuccess<span class="op">(</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        w<span class="op">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        http<span class="op">.</span>StatusOK<span class="op">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">&amp;</span>rest<span class="op">.</span>ExampleResponseBody<span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>            Data<span class="op">:</span> service<span class="op">.</span>HelloWord<span class="op">(),</span> </span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            StatusCode<span class="op">:</span> http<span class="op">.</span>StatusOK</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">},</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">)</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After defining mux and registering routes, we have one work to do:
+define a HTTP Server.</p>
+<p>HTTP server will have a handler to handle request, by default it will
+use the <code>http.DefaultServeMux</code>. Its job, as I imagine, is to
+listen/manage connections from client, then the routing job belongs to
+the handler.</p>
+<p>Let’s look at the struct:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// A Server defines parameters for running an HTTP server.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">// The zero value for Server is a valid configuration.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Server <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Addr optionally specifies the TCP address for the server to listen on,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// in the form &quot;host:port&quot;. If empty, &quot;:http&quot; (port 80) is used.</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// The service names are defined in RFC 6335 and assigned by IANA.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// See net.Dial for details of the address format.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    Addr <span class="dt">string</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    Handler Handler <span class="co">// handler to invoke, http.DefaultServeMux if nil</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Other fields</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>After declaring, we run the server by call listen and serve
+method.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>server <span class="op">=</span> newServer<span class="op">(</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    withAddr<span class="op">(</span>cfg<span class="op">.</span>HttpServerAddr<span class="op">()),</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    withHandler<span class="op">(</span>cors<span class="op">.</span>Default<span class="op">().</span>Handler<span class="op">(</span>handler<span class="op">)),</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    withTimeouts<span class="op">(</span><span class="dv">5</span><span class="op">*</span>time<span class="op">.</span>Second<span class="op">,</span> <span class="dv">10</span><span class="op">*</span>time<span class="op">.</span>Second<span class="op">,</span> <span class="dv">2</span><span class="op">*</span>time<span class="op">.</span>Second<span class="op">),</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>server<span class="op">.</span>ListenAndServe<span class="op">()</span></span></code></pre></div>
+<h2 id="magic">Magic</h2>
+<p>This piece of code works just fine:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>apiMux<span class="op">.</span>HandleFunc<span class="op">(</span><span class="st">&quot;POST /auth/login&quot;</span><span class="op">,</span> h<span class="op">.</span>login<span class="op">)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>apiMux<span class="op">.</span>Handle<span class="op">(</span><span class="st">&quot;POST /auth/refresh&quot;</span><span class="op">,</span> http<span class="op">.</span>HandlerFunc<span class="op">(</span>h<span class="op">.</span>refresh<span class="op">))</span></span></code></pre></div>
+<p><code>HandlerFunc</code> accept a function that have this signature
+<code>func(w http.ResponseWriter, r *http.Request)</code> while
+<code>Handle</code> accept a <code>Handler</code> interface.</p>
+<p>And because the <code>http.HandleFunc</code> is a type that
+implements <code>ServeHTTP</code>, so it is also considered a
+<code>Handler</code>.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Internal</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">// The HandlerFunc type is an adapter to allow the use of</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">// ordinary functions as HTTP handlers. If f is a function</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">// with the appropriate signature, HandlerFunc(f) is a</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">// [Handler] that calls f.</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> HandlerFunc <span class="kw">func</span><span class="op">(</span>ResponseWriter<span class="op">,</span> <span class="op">*</span>Request<span class="op">)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">// ServeHTTP calls f(w, r).</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> <span class="op">(</span>f HandlerFunc<span class="op">)</span> ServeHTTP<span class="op">(</span>w ResponseWriter<span class="op">,</span> r <span class="op">*</span>Request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    f<span class="op">(</span>w<span class="op">,</span> r<span class="op">)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="future-learnings">Future learnings</h2>
+<p>I would like to spend more time reading the internal code of this
+package as there is so much thing to learn. Understand even just the
+logic of the multiplexer is a wonderful achievement for me :)</p>
+<h2 id="resources">Resources</h2>
+<p>I myself should read these articles:</p>
+<ul>
+<li><a
+href="https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/"
+class="uri">https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/</a></li>
+<li><a href="https://blog.birdor.com/go-net-http-internals-deep-dive/"
+class="uri">https://blog.birdor.com/go-net-http-internals-deep-dive/</a></li>
+<li><a
+href="https://deepwiki.com/cloudflare/go/5.1-http-client-and-server"
+class="uri">https://deepwiki.com/cloudflare/go/5.1-http-client-and-server</a></li>
+</ul>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="livensmi1e/space"
+        data-repo-id="R_kgDONjwlNQ"
+        data-category-id="DIC_kwDONjwlNc4C2rAt"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </main>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span>
+          <a href="https://github.com/livensmi1e/space">/github</a>
+        </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

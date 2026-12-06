@@ -55,7 +55,7 @@ Pandoc provides:
 - HTML templates and frontmatter metadata.
 - A table of contents.
 - Syntax highlighting for fenced code blocks.
-- Mathematics with KaTeX support.
+- Mathematics with local KaTeX assets (browser rendering; source visible without JS).
 
 The shared structure comes from `template.html`, and shared styling comes from
 `site/assets/style.css`. See the [Pandoc User’s Guide](https://pandoc.org/MANUAL.html).
@@ -71,22 +71,22 @@ The shared structure comes from `template.html`, and shared styling comes from
 
 ## Small Implementation Tasks
 
-- [ ] Record the current URLs and confirm Pandoc and required tools are available.
-- [ ] Create the target directories without removing the Astro site.
-- [ ] Create one Markdown article with frontmatter and one valid `template.html`.
-- [ ] Convert it with Pandoc and verify headings, links, code, math, and the table of contents.
-- [ ] Create the minimal shared stylesheet.
-- [ ] Define `space.sh new <slug>` to create a Markdown draft.
-- [ ] Define `space.sh build <slug>` to build one article.
-- [ ] Define `space.sh build-all` to rebuild every article.
-- [ ] Make all script failures explicit and non-destructive.
-- [ ] Create the hand-written home page and archive.
-- [ ] Port one real article and compare it with the current site.
-- [ ] Port the remaining articles and copy their assets.
-- [ ] Port the remaining static pages and galleries as plain HTML.
-- [ ] Verify internal links, base paths, mobile layout, and deployment output.
-- [ ] Remove Astro only after the vanilla site has feature parity.
-- [ ] Document the writing and publishing workflow in `README.md`.
+- [x] Record the current URLs and confirm Pandoc and required tools are available.
+- [x] Create the target directories without removing the Astro site.
+- [x] Create one Markdown article with frontmatter and one valid `template.html`.
+- [x] Convert it with Pandoc and verify headings, links, code, math, and the table of contents.
+- [x] Create the shared stylesheet from the existing CSS and responsive rules.
+- [x] Define `space.sh new <slug>` to create a Markdown draft.
+- [x] Define `space.sh build <slug>` to build one article.
+- [x] Define `space.sh build-all` to rebuild every article.
+- [x] Make script failures explicit; protect existing sources and published pages.
+- [x] Create the hand-maintained home page and archive.
+- [x] Port one real article and compare its structure with the current site.
+- [x] Port all 15 articles and copy their assets.
+- [x] Port static pages, existing pagination, and galleries as plain HTML.
+- [x] Check local links and desktop/mobile previews; actual deployment remains untested.
+- [x] Remove Astro after preserving all 24 existing HTML routes.
+- [x] Document the writing and publishing workflow in `README.md`.
 
 ## Definition of Done
 
@@ -96,4 +96,4 @@ The shared structure comes from `template.html`, and shared styling comes from
 
 ## Current Status
 
-Design awaiting review. Do not begin implementation yet.
+Complete; final local DoD checks passed, including no-JS navigation/gallery fallbacks. Deployment untested.

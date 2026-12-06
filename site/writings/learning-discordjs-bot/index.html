@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="What I learn from developing a
+discord bot to execute source code remotely" />
+    <title>Learn how to code Discord bot | livensmi1e</title>
+    <link rel="icon" href="../../assets/favicon.JPG" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+     
+    <script src="../../assets/script.js" defer></script>
+  </head>
+  <body data-page="post">
+    <header class="header">
+      <div class="header__top">
+        <a class="logo" href="../../">livensmi1e</a>
+        <button class="hamburger" type="button">
+          <span class="burger">/open-menu</span>
+          <span class="cancel">/cancel</span>
+        </button>
+      </div>
+
+      <ul class="navbar">
+        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
+        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
+        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
+        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
+      </ul>
+    </header>
+
+    <div><hr class="divider" /></div>
+    <main class="markdown">
+      <h1 class="markdown__title">Learn how to code Discord bot</h1>
+      <div class="markdown__meta">
+        <span>Written at:</span><span>2025-02-08</span><span>|</span
+        ><span>11:55 PM</span>
+      </div>
+      <p class="markdown__desc">What I learn from developing a discord
+bot to execute source code remotely</p>
+            <details>
+        <summary>Table of Contents</summary>
+        <ul>
+        <li><a href="#tech" id="toc-tech">Tech</a></li>
+        <li><a href="#projects-to-learn-from"
+        id="toc-projects-to-learn-from">Projects to learn from</a></li>
+        <li><a href="#idea" id="toc-idea">Idea</a></li>
+        <li><a href="#process" id="toc-process">Process</a></li>
+        <li><a href="#learned" id="toc-learned">Learned</a></li>
+        <li><a href="#result" id="toc-result">Result</a></li>
+        </ul>
+      </details>
+       <h2 id="tech">Tech</h2>
+<p>I used Judge0 for Code Execution. This project is wonderful. I just
+hope that one day I can understand this project thoroughly.</p>
+<p>For Discord bot, I use Discord.js which is a wrapper for Discord API,
+to help making bot easier.</p>
+<h2 id="projects-to-learn-from">Projects to learn from</h2>
+<p>As a beginner, I also found some wonderful repositories to read,
+understand, learn from them. These are:</p>
+<ul>
+<li><a
+href="https://github.com/anhhung04/teacher_assistant_discord_bot">anhhung04/teacher_assistant_discord_bot</a></li>
+<li><a
+href="https://github.com/anhhung04/werewolf-bot">anhhung04/werewolf-bot</a></li>
+<li><a
+href="https://github.com/judge0/discord-bot">judge0/discord-bot</a></li>
+<li><a
+href="https://github.com/engineer-man/piston-bot">engineer-man/piston-bot</a></li>
+</ul>
+<h2 id="idea">Idea</h2>
+<p>I always like discord embed view, it is actractive, elegant. I also
+want something cool, like execute code. So this is a good
+combination.</p>
+<h2 id="process">Process</h2>
+<p>First, I found out that if using slash command in discord, it would
+has better support when typing, because this is a feature specific to
+Discord. To use slash command (true slash command), we has to register
+to Discord.</p>
+<p>But this is somewhat annoying, and finally I discovered that I can
+you just message to mimic slash command, just
+<code>/some message</code>. Doing this, the command is treated as normal
+message and we will do the rest on our own, like parsing command.</p>
+<p>I chose a 12 dollar Digital Ocean VPS to host Judge0 because the 4
+dollar doesn’t has enough RAM (not sure yet). Their docs are nice, but
+the language info is not correct. A litle tiring of finding the right
+language id.</p>
+<h2 id="learned">Learned</h2>
+<p>I learned how to read docs, how to use Redis, Discordjs, Judge0, and
+learn how to create nice embed in discord, know the logic of making a
+bot.</p>
+<h2 id="result">Result</h2>
+<p><img src="../../assets/images/writings/code-exec.png"
+alt="Run command" /></p>
+<p><img src="../../assets/images/writings/code-stat.png"
+alt="Stat commad" /></p>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="livensmi1e/space"
+        data-repo-id="R_kgDONjwlNQ"
+        data-category-id="DIC_kwDONjwlNc4C2rAt"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </main>
+    <div><hr class="divider" /></div>
+    <footer class="footer">
+      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <div class="footer__social">
+        <span>
+          <a href="https://github.com/livensmi1e/space">/github</a>
+        </span>
+        <span>
+          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
+        </span>
+        <span>
+          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
