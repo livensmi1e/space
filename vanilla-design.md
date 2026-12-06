@@ -96,4 +96,4 @@ The shared structure comes from `template.html`, and shared styling comes from
 
 ## Current Status
 
-Complete; final local DoD checks passed, including no-JS navigation/gallery fallbacks. Deployment untested.
+Complete locally; GitHub Pages deploys the vanilla branch to dev.livensmi1e.space. Remote verification pending.

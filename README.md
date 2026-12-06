@@ -62,6 +62,27 @@ GitHub Actions publishes committed HTML without a build. Docker serves the same
 directory using the existing nginx TLS configuration.
 Rebuild articles before committing changes to their sources.
 
+### Custom domain
+
+The intended URL is `https://dev.livensmi1e.space/`.
+
+1. In GitHub account Settings > Pages, optionally verify `livensmi1e.space`
+   using the TXT record GitHub provides; keep that record in Cloudflare.
+2. In repository Settings > Pages, select GitHub Actions as the publishing source
+   and save `dev.livensmi1e.space` as the custom domain before pointing DNS at it.
+3. In the Cloudflare zone `livensmi1e.space`, add a DNS-only CNAME named `dev`
+   targeting `livensmi1e.github.io`, with TTL Auto. Do not include `/space/`.
+4. After DNS validation and certificate issuance, enable Enforce HTTPS in GitHub.
+5. Deploy the vanilla workflow and verify the home page, an article, and the gallery.
+
+The workflow deploys automatically on pushes to `vanilla`. Manual runs must also
+select `vanilla`; other branches are skipped by this workflow. No merge into
+`main` is needed. In repository Settings > Environments > github-pages, allow
+`vanilla` under Deployment branches and tags. To prevent the old Astro workflow
+on `main` from replacing this site, allow only `vanilla` in that environment.
+`site/CNAME` records the intended hostname for portability; GitHub Actions
+publishing requires the custom domain to be configured in Pages Settings.
+
 `vanilla-design.md` is the shared project plan and implementation checklist.
 
 ```

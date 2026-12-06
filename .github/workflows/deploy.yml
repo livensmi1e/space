@@ -2,7 +2,7 @@ name: Deploy static site
 
 on:
   push:
-    branches: [main]
+    branches: [vanilla]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/vanilla'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
