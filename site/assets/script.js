@@ -1,5 +1,23 @@
 document.documentElement.classList.add("js");
 
+// CSS animates a small, fixed set of decorative flakes.
+const snow = document.querySelector(".snow") || document.createElement("div");
+snow.className = "snow";
+snow.setAttribute("aria-hidden", "true");
+snow.replaceChildren();
+for (let i = 0; i < 24; i++) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+  flake.style.setProperty("--x", `${Math.random() * 100}%`);
+  flake.style.setProperty("--size", `${8 + Math.random() * 8}px`);
+  flake.style.setProperty("--duration", `${10 + Math.random() * 10}s`);
+  flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
+  flake.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+  snow.append(flake);
+}
+document.body.append(snow);
+
 const menuButton = document.querySelector(".hamburger");
 const menu = document.querySelector(".navbar");
 menuButton?.setAttribute("aria-expanded", "false");

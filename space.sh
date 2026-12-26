@@ -22,8 +22,8 @@ build_post() {
     if pandoc "posts/$slug.md" \
         --from=markdown+autolink_bare_uris+pipe_tables+task_lists+strikeout+lists_without_preceding_blankline-implicit_figures \
         --to=html5 --standalone --template=template.html \
-        --toc --toc-depth=3 --syntax-highlighting=pygments \
-        --math-method=katex:../../assets/vendor/katex/ --output="$temp"; then
+        --toc --toc-depth=3 --highlight-style=pygments \
+        --katex=../../assets/vendor/katex/ --output="$temp"; then
         chmod 644 "$temp"
         mv -- "$temp" "$output/index.html"
         echo "Built $output/index.html"

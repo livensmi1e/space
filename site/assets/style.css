@@ -764,3 +764,54 @@ body[data-page="writings"] .title {
   html:not(.js) .navbar { display: flex; }
   html:not(.js) .hamburger { display: none; }
 }
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2rem;
+  left: var(--x, 50%);
+  color: var(--color-accent);
+  font-size: var(--size, 12px);
+  opacity: 0.4;
+  text-shadow: 0 0 6px currentColor;
+  animation: snowfall var(--duration, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Softer, slower flakes add a little depth. */
+.snowflake:nth-child(3n) {
+  font-size: calc(var(--size, 12px) * 0.75);
+  opacity: 0.25;
+  animation-duration: calc(var(--duration, 12s) * 1.3);
+}
+
+.snowflake:nth-child(3n + 1) {
+  opacity: 0.55;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(calc(var(--drift, 40px) * 0.5 + 16px), calc(50vh + 2rem))
+               rotate(80deg);
+  }
+  to {
+    transform: translate(var(--drift, 40px), calc(100vh + 4rem))
+               rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

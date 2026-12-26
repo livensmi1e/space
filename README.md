@@ -5,7 +5,7 @@ The complete published website lives in `site/` and is committed to Git.
 
 ## Requirements
 
-- Bash and Pandoc 3.14 or newer for writing and building articles.
+- Bash and Pandoc 3.7 or newer for writing and building articles.
 - Python 3 only for the optional local preview server.
 - Install Pandoc using your package manager or https://pandoc.org/installing.html.
 - No npm packages, framework, or production runtime is required.
