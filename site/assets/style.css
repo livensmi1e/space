@@ -95,6 +95,7 @@ code:not(pre code) {
   display: flex;
   flex-direction: column;
   padding: var(--spacing-md) 0;
+  padding-top: var(--spacing-lg);
   gap: var(--spacing-sm);
 }
 
@@ -118,8 +119,22 @@ code:not(pre code) {
 }
 
 .logo {
+  position: relative;
   font-size: var(--font-xl);
   font-weight: 600;
+}
+
+/* A decorative hat perched over the final letter; scales with the logo. */
+.logo::before {
+  content: "";
+  position: absolute;
+  width: 1.65em;
+  height: 1.5em;
+  top: -0.9em;
+  right: -0.65em;
+  background: url("./santa-hat.svg") center / contain no-repeat;
+  transform: rotate(18deg);
+  pointer-events: none;
 }
 
 .logo:hover {
