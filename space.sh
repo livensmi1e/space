@@ -24,6 +24,8 @@ build_post() {
         --to=html5 --standalone --template=template.html \
         --toc --toc-depth=3 --highlight-style=pygments \
         --katex=../../assets/vendor/katex/ --output="$temp"; then
+        # Pandoc leaves indentation on lines omitted by template conditionals.
+        sed -i '/^[[:blank:]]*$/s/[[:blank:]]//g' "$temp"
         chmod 644 "$temp"
         mv -- "$temp" "$output/index.html"
         echo "Built $output/index.html"
