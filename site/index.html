@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Notes, photos, and memories from livensmi1e's learning journey." />
     <link rel="icon" type="image/jpg" href="./assets/favicon.JPG" />
     <title>livensmi1e</title>
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="./assets/style.css" />
     <script src="./assets/script.js" defer></script>
   </head>
@@ -24,6 +26,7 @@
         <li><a class="navbar__link" href="./misc/">/misc</a></li>
       </ul>
     </header>
+    <main>
     <div><hr class="divider" /></div>
     <section class="hero">
       <p class="hero__title">~ My memories, my journey ~</p>
@@ -48,6 +51,7 @@
         <input
           type="range"
           id="progress"
+          aria-label="Song playback position"
           value="0"
           step="0.1"
           min="0"
@@ -57,7 +61,7 @@
           <span id="current">0</span> <span class="music__divider">/</span>
           <span id="duration">0</span>
         </span>
-        <audio id="audio" src="./assets/country-roads-john-denver.mp3"></audio>
+        <audio id="audio" preload="none" src="./assets/country-roads-john-denver.mp3"></audio>
         |
         <p>
           <a
@@ -80,7 +84,7 @@
       </div>
       <p class="preview__text"></p>
       <p class="rm__link">
-        <a href="./writings/software-engineer-lecture-given-by-mr-rob-pike"
+        <a href="./writings/software-engineer-lecture-given-by-mr-rob-pike" aria-label="Read [wip] Software engineer lecture given by Mr. Rob Pike"
           >Read?</a
         >
       </p>
@@ -100,7 +104,7 @@
         of my website, playing Country Road by John Denver.
       </p>
       <p class="rm__link">
-        <a href="./writings/making-awesome-music-player">Read?</a>
+        <a href="./writings/making-awesome-music-player" aria-label="Read Awesome music player">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -115,7 +119,7 @@
       </div>
       <p class="preview__text"></p>
       <p class="rm__link">
-        <a href="./writings/homelab-is-cool-isnt-it">Read?</a>
+        <a href="./writings/homelab-is-cool-isnt-it" aria-label="Read Homelab is cool, isn&#x27;t it?">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -135,7 +139,7 @@
         are powerful`
       </p>
       <p class="rm__link">
-        <a href="./writings/moving-from-echo-to-net-http">Read?</a>
+        <a href="./writings/moving-from-echo-to-net-http" aria-label="Read Moving from Echo framework to net/http standard library in Go">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -153,7 +157,7 @@
         using AWS, things I have learned. I guess the valuable point after
         reading this article is general concepts, ideas on cloud environments.
       </p>
-      <p class="rm__link"><a href="./writings/6-months-with-aws">Read?</a></p>
+      <p class="rm__link"><a href="./writings/6-months-with-aws" aria-label="Read [wip] 6 months with AWS">Read?</a></p>
     </article>
     <div><hr class="divider" /></div>
     <article class="preview">
@@ -171,7 +175,7 @@
         implemented.
       </p>
       <p class="rm__link">
-        <a href="./writings/write-finite-state-machine">Read?</a>
+        <a href="./writings/write-finite-state-machine" aria-label="Read Learn how to implement finite state machine">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -189,7 +193,7 @@
         Everything I write here is just for myself.
       </p>
       <p class="rm__link">
-        <a href="./writings/learn-to-write-lexer-and-parser">Read?</a>
+        <a href="./writings/learn-to-write-lexer-and-parser" aria-label="Read Learn to write simple JSON lexer and parer">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -204,7 +208,7 @@
       </div>
       <p class="preview__text"></p>
       <p class="rm__link">
-        <a href="./writings/note-on-working-with-mqtt-mosquitto">Read?</a>
+        <a href="./writings/note-on-working-with-mqtt-mosquitto" aria-label="Read Setup mqtt broker Mosquitto">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -222,7 +226,7 @@
         back data
       </p>
       <p class="rm__link">
-        <a href="./writings/first-experience-got-hacked">Read?</a>
+        <a href="./writings/first-experience-got-hacked" aria-label="Read My first time got Ransom Attack">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -240,7 +244,7 @@
         forward feature when use ssh
       </p>
       <p class="rm__link">
-        <a href="./writings/start-ssh-agent-on-pwd">Read?</a>
+        <a href="./writings/start-ssh-agent-on-pwd" aria-label="Read Basic SSH Agent on Powershell">Read?</a>
       </p>
     </article>
     <div><hr class="divider" /></div>
@@ -252,6 +256,7 @@
       </a>
     </section>
     <div><hr class="divider" /></div>
+    </main>
     <footer class="footer">
       <p class="footer__text">livensmi1e &copy; 2026</p>
       <div class="footer__social">

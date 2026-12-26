@@ -1,5 +1,3 @@
-document.documentElement.classList.add("js");
-
 // CSS animates a small, fixed set of decorative flakes.
 const snow = document.querySelector(".snow") || document.createElement("div");
 snow.className = "snow";
