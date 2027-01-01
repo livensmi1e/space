@@ -2,4 +2,4 @@
 .env.production
 .DS_Store
 .idea/
-site/writings/*/.index.*
+site/.build-*/

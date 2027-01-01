@@ -23,7 +23,8 @@ space/
 │   ├── archive.html
 │   ├── writings/
 │   └── assets/
-├── template.html
+├── templates/
+│   └── post.html
 ├── space.sh
 ├── vanilla-design.md
 └── README.md
@@ -44,7 +45,7 @@ space/
 This is not a site generator like Astro. Pandoc is used only as a document compiler:
 
 ```text
-Markdown + template.html
+Markdown + templates/post.html
           ↓ Pandoc
       one HTML file
 ```
@@ -57,7 +58,7 @@ Pandoc provides:
 - Syntax highlighting for fenced code blocks.
 - Mathematics with local KaTeX assets (browser rendering; source visible without JS).
 
-The shared structure comes from `template.html`, and shared styling comes from
+The shared structure comes from `templates/post.html`, and shared styling comes from
 `site/assets/style.css`. See the [Pandoc User’s Guide](https://pandoc.org/MANUAL.html).
 
 ## Scope Limits
@@ -73,7 +74,7 @@ The shared structure comes from `template.html`, and shared styling comes from
 
 - [x] Record the current URLs and confirm Pandoc and required tools are available.
 - [x] Create the target directories without removing the Astro site.
-- [x] Create one Markdown article with frontmatter and one valid `template.html`.
+- [x] Create one Markdown article with frontmatter and a valid `templates/post.html`.
 - [x] Convert it with Pandoc and verify headings, links, code, math, and the table of contents.
 - [x] Create the shared stylesheet from the existing CSS and responsive rules.
 - [x] Define `space.sh new <slug>` to create a Markdown draft.

@@ -5,8 +5,8 @@ The complete published website lives in `site/` and is committed to Git.
 
 ## Requirements
 
-- Bash and Pandoc 3.7 or newer for writing and building articles.
-- Python 3 only for the optional local preview server.
+- Bash, Python 3, and Pandoc 3.7 or newer for building the blog.
+- Python 3 also runs the optional local preview server.
 - Install Pandoc using your package manager or https://pandoc.org/installing.html.
 - No npm packages, framework, or production runtime is required.
 
@@ -15,17 +15,23 @@ The complete published website lives in `site/` and is committed to Git.
 ```sh
 ./space.sh new my-new-post
 # Edit posts/my-new-post.md in your preferred editor.
-./space.sh build my-new-post
+./space.sh build-all
 ./space.sh serve
 ```
 
-Open http://127.0.0.1:8000. Add the article link manually to `site/index.html`,
-`site/archive.html`, and `site/writings/index.html` as needed.
-Existing pagination pages are maintained by hand.
+Open http://127.0.0.1:8000. The full build regenerates the homepage, paginated
+post lists, and Writings index from `posts/`. Lists show the newest dates first,
+with ten posts per page. The Writings index groups posts by tag and includes an
+Untagged section when needed.
 
-Each Markdown file has YAML frontmatter: `title`, `date`, and `description`.
-Existing `time`, `tags`, and `isDraft` metadata are preserved. Building is explicit:
-`isDraft` does not prevent publication, so only build articles you want to publish.
+Delete or rename a Markdown file and run `./space.sh build-all` again to remove
+its old generated page and links. The full build also removes obsolete pagination
+pages. Use `./space.sh build <slug>` to rebuild just one article while editing.
+
+Each Markdown file has YAML frontmatter with `title`, `date` (YYYY-MM-DD), and
+`description`. Use `tags` for the Writings index and optionally set `time`.
+The full build publishes every Markdown file in `posts/`, including posts marked
+`isDraft: true`. Those posts have a `[wip]` label in the previews.
 Use headings, fenced code blocks, tables, `$inline math$`, and `$$display math$$`.
 The template creates the table of contents automatically.
 Article filenames become `/writings/<filename>/` URLs.
@@ -36,8 +42,10 @@ All code blocks share the same background and scroll horizontally when needed.
 ## Maintain
 
 - `posts/`: article source; edit these rather than generated article HTML.
-- `template.html`: article layout; run `./space.sh build-all` after changing it.
-- `site/index.html`, `site/archive.html`, and other static pages: edit directly.
+- `templates/post.html`: article layout. Run `./space.sh build-all` after changing it.
+- `templates/posts.html` and `templates/writings.html`: homepage, pagination,
+  and Writings layouts. Run `./space.sh build-all` after changing them.
+- Other static pages, such as `site/ideas/index.html`: edit directly.
 - `site/assets/style.css`: original styles consolidated into one stylesheet.
 - `site/assets/script.js`: menu and audio controls.
 - `site/assets/gallery.js`: PhotoSwipe initialization, loaded only by galleries.
@@ -60,7 +68,7 @@ Giscus is loaded directly on article pages, without React.
 Commit the Markdown, generated HTML, and assets. Upload `site/` to any static host.
 GitHub Actions publishes committed HTML without a build. Docker serves the same
 directory using the existing nginx TLS configuration.
-Rebuild articles before committing changes to their sources.
+Run `./space.sh build-all` before committing post changes.
 
 ### Custom domain
 
