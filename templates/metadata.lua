@@ -12,7 +12,6 @@ function Meta(meta)
     assert(file:write(pandoc.json.encode({
         title = stringify(meta.title or ""),
         date = stringify(meta.date or ""),
-        time = stringify(meta.time or ""),
         description = stringify(meta.description or ""),
         tags = tags,
         draft = meta.isDraft == true,

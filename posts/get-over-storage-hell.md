@@ -2,25 +2,25 @@
 title: "How I get over storage hell"
 date: "2025-01-24"
 time: "10:10 AM"
-description: "My C Drive becomes red over the past 3 months and I now finally solve it by resetting :)"
+description: "Three months with a nearly full C drive led to a Windows reset and a fresh setup."
 tags: ["experience"]
 ---
 
 ## Backup plan
 
-First, I needed to do the backup. I transferred all important **files** into my 1T hard drive. Then I listed all the **environments** and **applications** I need to install after resetting. As I haven't has any experience before, all I did is just doing in the hope of success.
+Before the reset, the important **files** went onto a 1 TB hard drive. A checklist covered the **environments** and **applications** to reinstall. It was the first attempt, and I was mostly hoping it would work.
 
 ## Reset phase
 
-Then it took me a while to figure out how to reset computer. I found out something interesting here. When reseting, Windows doesn't remove old os image, instead it downloads new image, moving the current os image into a folder called `windows.old`. The new image takes up to 5 GB, but at the current time I reset, my C drive only had 2 GB left. I had no choice, only deleting every applications in fear, doing so free up 3 more gigs. So the reset started.
+Figuring out the reset took a while. On this machine, Windows downloaded a fresh image and moved the old installation into `windows.old`. The new image needed up to 5 GB, and the C drive only had 2 GB left. Some nervous app uninstalling freed the other 3 GB and the reset could start.
 
-It took quite long time, but finally done. The UI of init the new windows really made my excited. After going through the setup steps, I got into the computer for the first time.
+The reset was slow, but seeing the Windows setup screen was exciting. Soon enough, the new desktop was up.
 
 ## Recovery phase
 
-As I mentions, I needed to recover 3 main things: data, application and dev environment.
+Recovery meant getting the data, applications, and development environment back in place.
 
-Here is exacly my memor:
+The original checklist follows.
 
 > Việc cần làm sau khi reset window
 >
@@ -57,35 +57,35 @@ Here is exacly my memor:
 > - Git
 > - WSL
 
-I have learned how to extend the C drive. First, go the `Disk Management`, delete the D drive that stays next to C drive. Then extend the C drive. I chose to give it 50 gigs more. Then make new drive and name it D. So now, my C drive capacity is 147 gigs and D is 90 gigs. Awesome!
+Moving 50 GB from D to C meant deleting the adjacent D partition in `Disk Management`, extending C, and creating D again from the remaining space. The result was 147 GB on C and 90 GB on D. Awesome!
 
-The next step is installing applications. I carefully inspect the StackOverFlow forum, documentations to make sure that I can change the installation folder into D drive. My D drive now will be divided as:
+Next came the applications. Stack Overflow and the documentation helped confirm which installers could use D. The drive got three folders.
 
 - dev: as it name
 - env: storing the binary execution files.
 - apps: storing the installation of applications.
 
-Now let's move to experiement installing these. I only list some that suck me and I have learned new things, the rest is kind of easy to do.
+These are the installs that put up a fight or taught something new.
 
 ## Application
 
-The one that sucked me most is Docker Desktop.
+Docker Desktop put up the biggest fight.
 
 ### Docker Desktop
 
-This part is interesting. First, I have used wsl2 before with Ubuntu distro but I know nothing about it. This is the chance I gets into it a bit (just very little).
+WSL 2 and Ubuntu were familiar from before the reset. This was a chance to see a little more of how they fit together.
 
-As I understand, Docker Desktop on Windows need a Linux environmnet to run containers on. There are two main way of doing so, using Hyper-V and WSL. First former is old and not recommended, the latter is recommended and of course, I do the latter. It seems that is the only way I can do.
+For Linux containers, the two Docker Desktop backends under consideration were Hyper-V and WSL. WSL was the recommended option for this setup, and it looked like the only one available on this machine.
 
-At the beginning, WSL is available (I mean command `wsl`) but there is no Linux distro yet. I has to download Linux distro from the internet. This section, I follow a life saving blog post.
+The `wsl` command was there from the start. A Linux distro still needed downloading. A blog post came to the rescue for this part.
 
 ```powershell
 Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu.appx -UseBasicParsing
 ```
 
-I don't know why the downloading took so much time (not my internet quality), it seems that the download host has throtted it.
+The download took ages. The host might have been throttling it, although the cause was unclear.
 
-After executing this command, I had a `.appx` folder, so changed to `.zip` and unzipped it.
+The command produced a `.appx` package. Renaming it to `.zip` made it possible to unpack it.
 
 ```powershell
 move .\Ubuntu.appx .\Ubuntu.zip
@@ -101,17 +101,17 @@ wsl -l -all
 wsl -s Ubuntu
 ```
 
-So now, I can call `wsl` to use Ubuntu. Now I installed Docker Desktop. If we double click the install.exe, it won't allow us to choose installation folder, so according to the docs, I had to use cmd.
+With Ubuntu available through `wsl`, Docker Desktop was next. Double-clicking the installer gave no choice of folder, so the documented command-line installation came in handy.
 
 ```cmd
 start /w "" "Docker Desktop Installer.exe" install --wsl-default-data-root=<path> --installation-dir=<path>
 ```
 
-The wsl-default-data-root will result in location for storing the `docker-desktop`, `docker-desktop-data` and `ubuntu`. One thing I don't understand is _what is difference between these_?
+The `wsl-default-data-root` setting was part of choosing where the Docker WSL data would live. One question remained. What are the different roles of `docker-desktop`, `docker-desktop-data`, and `ubuntu`?
 
 ### Zalo
 
-Zalo does not allow choosing folder, so the only thing I can do is moving ZaloPC folder (located in `%USERPROFILE%/AppData/Local`) to D drive and then created symlink in cmd:
+Zalo gave no choice of install folder. The workaround was to move ZaloPC from `%USERPROFILE%/AppData/Local` to D and create a symlink from the original location in cmd.
 
 ```bash
 mklink /j %USERPROFILE%\AppData\Local\ZaloPC D:\apps\zalo\Zalo
@@ -121,35 +121,35 @@ Doing so let the apps still access the origin folder but the actual data is stor
 
 ### VSCode
 
-VSCode let us choose installation folder but the extensions source code is still kept on C drive, at `%USERPROFILE%\.vscode`. So I apply the above trick again.
+VS Code let the application go on D, but its extensions still went to `%USERPROFILE%\.vscode` on C. The same symlink trick came in handy.
 
-One thing I don't understand is: according to VSCode docs, we can change the extensions root folder by command:
+The VS Code docs also showed a command for choosing the extensions folder.
 
 ```bash
 code.exe --extensions-dir "D:\apps\vscode\extensions"
 ```
 
-Unfortunately, nothing changed. I need the answer.
+Nothing changed on this setup. That one is still a mystery.
 
 ## Environment
 
 ### MSYS2
 
-This will give me the gcc, g++ compiler for C/C++ and other useful commands. The docs written really clear so I will skip the installation part. One thing to point out is my first intention is to use this for python and pip, but I cannot run pip, I really don't understand why there is no `pip.exe` in the `usr/bin`.
+MSYS2 provided gcc, g++, and other useful commands. The installation docs cover the setup clearly. The original plan was to use it for Python and pip too, but pip wouldn't run and `usr/bin` had no `pip.exe`. The reason is still unclear.
 
 And it seems that gcc can compile cpp file.
 
 ### Python
 
-I choose to install on GUI, so as to ensure I can choose location. The env path for python is `python/3.12.8` and for pip is `python/3.12.8/Scripts`.
+The graphical installer made it possible to choose where Python went. The path entries were `python/3.12.8` for Python and `python/3.12.8/Scripts` for pip.
 
 ### Go
 
-Go let us choose install folder. But one thing here is `GOPATH` env variable. By default, it is under `%USERPROFILE/go` but I move it out of C drive. _I dont understand what it is, how it is used_.
+The Go installer offered a choice of folders. `GOPATH` was a separate setting. It defaulted to `%USERPROFILE/go` and got moved off C. What Go uses it for was still an open question.
 
 ### PHP
 
-First time installing this failed because it says runtime.vdc is not suitable. I tried to fix by install another verson but does not works. Finally I download another C++ Runtime Distributable 2015-2022 and it works. _Even don't understand what that is_.
+The first PHP install failed with a runtime error. Trying another PHP version didn't help. Installing the C++ Runtime Distributable 2015–2022 got it working, though the dependency was still a mystery at the time.
 
 ### NodeJs
 
@@ -161,13 +161,13 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
 
 ### Git
 
-Install Git is easy but one thing is a black box for me is connect it to Github Account. Now I know that there is 3 way to connect git to github
+Git was easy to install. Connecting it to GitHub was the part that had always felt like a black box. These were the options in the notes.
 
 - Password based (Stopped since 2021)
 - SSH
 - Access token
 
-I chose SSH. because I have backup the `.ssh` folder so the key pair is still there. I just need to put it into `%USERPROFILE%` and everything works fine (also put the public key on Github). From now on, every private repo I has to clone via SSH.
+SSH made sense because the backup of `.ssh` still held the key pair. Restoring it under `%USERPROFILE%` and adding the public key to GitHub got the connection working. From then on, private repos were cloned over SSH.
 
 Fancy command to test auth status:
 
@@ -179,4 +179,4 @@ ssh -T git@github.com
 
 ![Result of setup environment](../../assets/images/writings/result.png)
 
-So many questions but I have learned a lot. Ah, and one more thing, the touchpad works well. Because of this event, I know the it 's not physically damaged, the root is error in driver I2C HID Driver.
+The reset left plenty of questions and one unexpected win. The touchpad worked again. The problem had been the I2C HID driver.

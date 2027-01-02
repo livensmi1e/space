@@ -2,37 +2,37 @@
 title: "My first time got Ransom Attack"
 date: "2025-03-16"
 time: "10:36 PM"
-description: "My database data being deleted and hacker want me to pay money to get back data"
+description: "A PostgreSQL database went missing twice. The second time, a ransom note was waiting."
 tags: ["experience", "security"]
 ---
 
 ## Story
 
-Recently, I have a project that need use docker to deploy. I use docker compose to host three service, one of them is postgres container.
+A project deployed with Docker Compose ran three services, including a PostgreSQL container.
 
-After testing with Swagger to ensure api works correctly, i sent swagger docs to my team. But after a day, all the data disappeared. I had no idea what is going on. I have no experience, no doubt, just a litle wonder. Then, I just ssh to server and deployed again. Everythin works fine until this happened again.
+The API worked in Swagger, and the docs went to the team. A day later, all the data had disappeared. With no idea what had happened, I connected over SSH and redeployed. Everything worked again until the data disappeared a second time.
 
-This time, I decided to figure out why. I prompted GPT to give me some commands in postgres to check relations, database. I after doing `\l`, which lists all current database in postgres, I found this:
+This time, GPT suggested a few PostgreSQL commands for checking the databases and relations. Running `\l` to list the databases turned up something unexpected.
 
 ![listing database result](../../assets/images/writings/listing-db.png)
 
-Myself like: what the heck. Then I selected this database `\c readme_to_recover` and `\dt` to check any relations. And voila!
+What the heck? The unfamiliar database was `readme_to_recover`. Connecting with `\c readme_to_recover` and running `\dt` showed a relation.
 
 ![readme relation](../../assets/images/writings/dt.png)
 
-I cannot wait. I was very excited. This is the content of this relation:
+The relation contained a ransom note.
 
 ![got hacked](../../assets/images/writings/hacked.png)
 
-This is like i am being a bilianare, very very excited. 0.0053 BTC = 11,490,237.42 Vietnamese Dong at that time :)
+The demand was 0.0053 BTC, about 11.5 million Vietnamese đồng at the time. It felt like getting treated as a billionaire. :)
 
-## How I mitigate
+## Response {#how-i-mitigate}
 
-First, I changed the default username and password of postgres db container. Then I removed the bind port line in docker compose. Finally, I delete this server instance and create a new one from Digital Ocean.
+I changed the PostgreSQL container's default username and password, removed the port mapping from Docker Compose, and replaced the DigitalOcean instance.
 
-## What I learn
+## Takeaways {#what-i-learn}
 
-Experts would say I am stupid. Yes, but who cares. I have learned a lot from this experience. I want to write on here to remind myself.
+Two things to remember on the next deployment.
 
 - Use secure password, always
 - Check port carefully when binding port in docker compose, as it will override the rule in ufw.

@@ -3,141 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Finite state machine is an
-interesting concept, I learned long ago but only in theory. Now I have
-chance to actually explore how it can be implemented." />
+    <meta name="description" content="Representing states, transitions,
+events, and callbacks in a reusable state machine." />
     <title>Learn how to implement finite state
 machine | livensmi1e</title>
     <link rel="icon" href="../../assets/favicon.JPG" />
-    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="../../assets/style.css" />
-
-        <style>
-      html { -webkit-text-size-adjust: 100%; }
-      pre > code.sourceCode { white-space: pre; position: relative; }
-      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-      pre > code.sourceCode > span:empty { height: 1.2em; }
-      .sourceCode { overflow: visible; }
-      code.sourceCode > span { color: inherit; text-decoration: inherit; }
-      div.sourceCode { margin: 1em 0; }
-      pre.sourceCode { margin: 0; }
-      @media screen {
-      div.sourceCode { overflow: auto; }
-      }
-      @media print {
-      pre > code.sourceCode { white-space: pre-wrap; }
-      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-      }
-      pre.numberSource code
-        { counter-reset: source-line 0; }
-      pre.numberSource code > span
-        { position: relative; left: -4em; counter-increment: source-line; }
-      pre.numberSource code > span > a:first-child::before
-        { content: counter(source-line);
-          position: relative; left: -1em; text-align: right; vertical-align: baseline;
-          border: none; display: inline-block;
-          -webkit-touch-callout: none; -webkit-user-select: none;
-          -khtml-user-select: none; -moz-user-select: none;
-          -ms-user-select: none; user-select: none;
-          padding: 0 4px; width: 4em;
-          color: #aaaaaa;
-        }
-      pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-      div.sourceCode
-        {   }
-      @media screen {
-      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-      }
-      code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-      code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-      code span.at { color: #7d9029; } /* Attribute */
-      code span.bn { color: #40a070; } /* BaseN */
-      code span.bu { color: #008000; } /* BuiltIn */
-      code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-      code span.ch { color: #4070a0; } /* Char */
-      code span.cn { color: #880000; } /* Constant */
-      code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-      code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-      code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-      code span.dt { color: #902000; } /* DataType */
-      code span.dv { color: #40a070; } /* DecVal */
-      code span.er { color: #ff0000; font-weight: bold; } /* Error */
-      code span.ex { } /* Extension */
-      code span.fl { color: #40a070; } /* Float */
-      code span.fu { color: #06287e; } /* Function */
-      code span.im { color: #008000; font-weight: bold; } /* Import */
-      code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-      code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-      code span.op { color: #666666; } /* Operator */
-      code span.ot { color: #007020; } /* Other */
-      code span.pp { color: #bc7a00; } /* Preprocessor */
-      code span.sc { color: #4070a0; } /* SpecialChar */
-      code span.ss { color: #bb6688; } /* SpecialString */
-      code span.st { color: #4070a0; } /* String */
-      code span.va { color: #19177c; } /* Variable */
-      code span.vs { color: #4070a0; } /* VerbatimString */
-      code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    </style>
-
     <script src="../../assets/script.js" defer></script>
+
+
   </head>
   <body data-page="post">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="../../">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-
-      <ul class="navbar">
-        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
-        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
-        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="../../">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="../../writings/">/writings</a>
+        <a href="../../photos/">/photos</a>
+        <a href="../../ideas/">/ideas</a>
+        <a href="../../misc/">/misc</a>
+      </nav>
     </header>
 
-    <div><hr class="divider" /></div>
     <main class="markdown">
       <h1 class="markdown__title">Learn how to implement finite state
 machine</h1>
-      <div class="markdown__meta">
-        <span>Written at:</span><span>2025-03-31</span><span>|</span
-        ><span>10:10 AM</span>
-      </div>
-      <p class="markdown__desc">Finite state machine is an interesting
-concept, I learned long ago but only in theory. Now I have chance to
-actually explore how it can be implemented.</p>
+      <p class="post-date">2025-03-31</p>
+      <p>Representing states, transitions, events, and callbacks in a
+reusable state machine.</p>
             <details>
         <summary>Table of Contents</summary>
         <ul>
         <li><a href="#ideate" id="toc-ideate">Ideate</a></li>
-        <li><a href="#what-i-learned" id="toc-what-i-learned">What I
-        learned</a></li>
+        <li><a href="#what-i-learned" id="toc-what-i-learned">Designing
+        the machine</a></li>
         <li><a href="#result" id="toc-result">Result</a></li>
         <li><a href="#reference" id="toc-reference">Reference</a></li>
         </ul>
       </details>
        <h2 id="ideate">Ideate</h2>
-<p>I want to build fsm that can be:</p>
+<p>The goal was a finite state machine with a few properties.</p>
 <ul>
 <li>General - can be used in any usecase</li>
 <li>Support state, transition rule, trigger event and most importantly
 callback function</li>
 <li>Expose clean public API</li>
-<li>Later on, as I read blogs, I want it can be visualized on tools like
-drawio, mermaid,…</li>
+<li>Leave room to visualize it later with draw.io or Mermaid.</li>
 </ul>
-<h2 id="what-i-learned">What I learned</h2>
-<p>This project is surprisingly short in time, I finished in just one
-day, not counting the idea day. The reason is there is one blog post
-that does most, very detailed, comprehensive and I just followed
-along.</p>
-<p>I first need to imagine, try to understand how to design data
-structure for storing state and event. One common way is using map in
-go. But even using map, we also have more than one way to store it.</p>
+<h2 id="what-i-learned">Designing the machine</h2>
+<p>The implementation came together in a day, after a day spent on the
+idea. The Go state machine article in the references did much of the
+heavy lifting.</p>
+<p>The first question was how to store states and events. Go maps are a
+natural fit, and there are a couple of ways to lay out the data.</p>
 <p>This is way for internal store.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> state <span class="kw">struct</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    transitions <span class="kw">map</span><span class="op">[</span>Event<span class="op">]</span>State</span>
@@ -174,10 +91,9 @@ implement these 3 methods.</p>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    OnExit<span class="op">()</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    Execute<span class="op">()</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>One drawback is that we have fixed number of callbacks, we cannot
-define more callback for more stimuslus, like if state A to state B, the
-callback X will be called, if state C to state B, callback Y will be
-called. But I accept this.</p>
+<p>This design uses a fixed set of callbacks. For example, it can’t call
+X for A → B and Y for C → B. That trade-off was fine for this
+version.</p>
 <p>The most important logic here are:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> <span class="op">(</span>m <span class="op">*</span>machine<span class="op">)</span> Transition<span class="op">(</span>event Event<span class="op">)</span> <span class="dt">error</span> <span class="op">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m<span class="op">.</span>err <span class="op">!=</span> <span class="ot">nil</span> <span class="op">{</span></span>
@@ -201,8 +117,8 @@ called. But I accept this.</p>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> next</span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Also, I explore how to use builder pattern for nice, clean create
-function.</p>
+<p>The builder pattern makes it easier to read the code that sets up a
+machine.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> MachineBuilder <span class="kw">struct</span> <span class="op">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    name     <span class="dt">string</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    initial  State</span>
@@ -258,7 +174,8 @@ function.</p>
 <span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>        states<span class="op">:</span>  b<span class="op">.</span>states<span class="op">,</span></span>
 <span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    <span class="op">},</span> <span class="ot">nil</span></span>
 <span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>I also have serious time reading mermaid docs on state diagram.</p>
+<p>The Mermaid state diagram docs took a while to get through. The
+result is below.</p>
 <h2 id="result">Result</h2>
 <p>Voila, the machine works</p>
 <table>
@@ -292,7 +209,7 @@ Error Handling lesson by Rob Pike</a></li>
 <li><a href="https://mermaid.js.org/syntax/stateDiagram.html">Mermaid
 state diagram docs</a></li>
 </ul>
-      <script
+      <!-- <script
         src="https://giscus.app/client.js"
         data-repo="livensmi1e/space"
         data-repo-id="R_kgDONjwlNQ"
@@ -306,25 +223,15 @@ state diagram docs</a></li>
         data-lang="en"
         crossorigin="anonymous"
         async
-      ></script>
+      ></script> -->
     </main>
-    <div><hr class="divider" /></div>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span>
-          <a href="https://github.com/livensmi1e/space">/github</a>
-        </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
-
-    <div class="snow" aria-hidden="true">
-    </div>
   </body>
 </html>

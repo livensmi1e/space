@@ -6,86 +6,29 @@
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="Notes, photos, and memories from livensmi1e's learning journey." />
     <link rel="icon" type="image/jpg" href="${root}assets/favicon.JPG" />
-    <title>livensmi1e</title>
-    <script>document.documentElement.classList.add("js");</script>
+    <title>$title</title>
     <link rel="stylesheet" href="${root}assets/style.css" />
     <script src="${root}assets/script.js" defer></script>
   </head>
   <body data-page="$page">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="${root}">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-      <ul class="navbar">
-        <li><a class="navbar__link" href="${root}writings/">/writings</a></li>
-        <li><a class="navbar__link" href="${root}photos/">/photos</a></li>
-        <li><a class="navbar__link" href="${root}ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="${root}misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="${root}">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="${root}writings/">/writings</a>
+        <a href="${root}photos/">/photos</a>
+        <a href="${root}ideas/">/ideas</a>
+        <a href="${root}misc/">/misc</a>
+      </nav>
     </header>
-    <main>
-    <div><hr class="divider" /></div>
-    <section class="hero">
-      <p class="hero__title">~ words & memories ~</p>
-      <p class="hero__description">
-        Welcome! I share my learning journey, besides my   
-        <a href="https://placetohidee.blogspot.com" target="_blank">daily blog</a
-        >.
-      </p>
-      <div class="hero__quote">
-        <p class="quote">
-          <span class="quote__head"
-            >&#x201C;Good morning, and in case I don't see ya,</span
-          >
-          <span class="quote__tail">
-            good afternoon, good evening, and good night.&#x201D;</span
-          >
-        </p>
-        <p class="quote__author">&mdash; Truman</p>
-      </div>
-      <div class="hero__music">
-        <button class="music__btn" id="playBtn" aria-label="Play">></button>
-        <input
-          type="range"
-          id="progress"
-          aria-label="Song playback position"
-          value="0"
-          step="0.1"
-          min="0"
-          class="music__progress"
-        />
-        <span class="music__time">
-          <span id="current">0</span> <span class="music__divider">/</span>
-          <span id="duration">0</span>
-        </span>
-        <audio id="audio" preload="none" src="${root}assets/country-roads-john-denver.mp3"></audio>
-        |
-        <p>
-          <a
-            href="https://www.youtube.com/watch?v=1vrEljMfXYo&list=RDV1bFr2SWP1I&index=4"
-            target="_blank"
-            >by John Denver</a
-          >
-        </p>
-      </div>
-    </section>
-    <div><hr class="divider" /></div>
-$post_list
+    <main class="listing">
+$content
     </main>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span> <a href="https://github.com/livensmi1e/space">/github</a> </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
   </body>

@@ -2,19 +2,19 @@
 title: "Learn how to code Discord bot"
 date: "2025-02-08"
 time: "11:55 PM"
-description: "What I learn from developing a discord bot to execute source code remotely"
+description: "Notes on building a Discord bot that runs code snippets through Judge0."
 tags: ["discord-bot", "judge0"]
 ---
 
 ## Tech
 
-I used Judge0 for Code Execution. This project is wonderful. I just hope that one day I can understand this project thoroughly.
+Judge0 runs the submitted code. Its internals are worth coming back to.
 
-For Discord bot, I use Discord.js which is a wrapper for Discord API, to help making bot easier.
+Discord.js wraps the Discord API and handles the bot side.
 
 ## Projects to learn from
 
-As a beginner, I also found some wonderful repositories to read, understand, learn from them. These are:
+These repositories are good starting points for reading real bot code.
 
 - [anhhung04/teacher_assistant_discord_bot](https://github.com/anhhung04/teacher_assistant_discord_bot)
 - [anhhung04/werewolf-bot](https://github.com/anhhung04/werewolf-bot)
@@ -23,19 +23,19 @@ As a beginner, I also found some wonderful repositories to read, understand, lea
 
 ## Idea
 
-I always like discord embed view, it is actractive, elegant. I also want something cool, like execute code. So this is a good combination.
+A Discord embed gives the result a clean place to live. Running a snippet and seeing its output right in the channel seemed like a fun combination.
 
 ## Process
 
-First, I found out that if using slash command in discord, it would has better support when typing, because this is a feature specific to Discord. To use slash command (true slash command), we has to register to Discord.
+Discord's built-in slash commands help users as they type. They also need to be registered with Discord.
 
-But this is somewhat annoying, and finally I discovered that I can you just message to mimic slash command, just `/some message`. Doing this, the command is treated as normal message and we will do the rest on our own, like parsing command.
+For this experiment, an ordinary message such as `/some message` was simpler. Discord treats it as a regular message and the bot parses the command.
 
-I chose a 12 dollar Digital Ocean VPS to host Judge0 because the 4 dollar doesn't has enough RAM (not sure yet). Their docs are nice, but the language info is not correct. A litle tiring of finding the right language id.
+A $12 DigitalOcean VPS hosted Judge0. The $4 option looked short on RAM, though I didn't confirm that. The Judge0 docs were helpful overall. Finding the right language ID took some digging because the documented values didn't match the setup.
 
 ## Learned
 
-I learned how to read docs, how to use Redis, Discordjs, Judge0, and learn how to create nice embed in discord, know the logic of making a bot.
+The useful part was seeing how the pieces fit together, from reading the docs to working with Redis, Discord.js, Judge0, and Discord embeds.
 
 ## Result
 

@@ -19,35 +19,35 @@ The complete published website lives in `site/` and is committed to Git.
 ./space.sh serve
 ```
 
-Open http://127.0.0.1:8000. The full build regenerates the homepage, paginated
-post lists, and Writings index from `posts/`. Lists show the newest dates first,
-with ten posts per page. The Writings index groups posts by tag and includes an
-Untagged section when needed.
+Open http://127.0.0.1:8000. The homepage shows three Go posts under “Let's Go”
+alongside recent writing. Edit `GO_POSTS` in `build.py` to change the selection.
+The homepage quote and player are in `render_home` in the same file.
+The Writings index groups tags with `TOPICS` in the same file and links to
+the chronological archive, which shows ten posts per page.
 
 Delete or rename a Markdown file and run `./space.sh build-all` again to remove
 its old generated page and links. The full build also removes obsolete pagination
 pages. Use `./space.sh build <slug>` to rebuild just one article while editing.
 
 Each Markdown file has YAML frontmatter with `title`, `date` (YYYY-MM-DD), and
-`description`. Use `tags` for the Writings index and optionally set `time`.
+`description`. Use `tags` for the Writings index.
 The full build publishes every Markdown file in `posts/`, including posts marked
-`isDraft: true`. Those posts have a `[wip]` label in the previews.
+`isDraft: true`. Those posts have a `[wip]` label in the lists.
 Use headings, fenced code blocks, tables, `$inline math$`, and `$$display math$$`.
 The template creates the table of contents automatically.
 Article filenames become `/writings/<filename>/` URLs.
 Lists can follow a paragraph without a blank line. Give code fences a supported
 language such as `html`, `js`, or `go`; unsupported languages remain plain code.
-All code blocks share the same background and scroll horizontally when needed.
+Code blocks use the shared stylesheet and scroll horizontally when needed.
 
 ## Maintain
 
 - `posts/`: article source; edit these rather than generated article HTML.
 - `templates/post.html`: article layout. Run `./space.sh build-all` after changing it.
-- `templates/posts.html` and `templates/writings.html`: homepage, pagination,
-  and Writings layouts. Run `./space.sh build-all` after changing them.
+- `templates/posts.html`: homepage and Writings layouts. Run `./space.sh build-all` after changing it.
 - Other static pages, such as `site/ideas/index.html`: edit directly.
-- `site/assets/style.css`: original styles consolidated into one stylesheet.
-- `site/assets/script.js`: menu and audio controls.
+- `site/assets/style.css`: styles shared across the site.
+- `site/assets/script.js`: snowfall across the site.
 - `site/assets/gallery.js`: PhotoSwipe initialization, loaded only by galleries.
 - `site/assets/vendor/`: local KaTeX and PhotoSwipe distributions and licenses.
 - `site/assets/images/`: article images and original gallery photographs.
@@ -58,8 +58,6 @@ Pandoc highlights code during compilation. KaTeX formats equations in the browse
 article text, code, and the table of contents work without JavaScript.
 Equation source remains visible when JavaScript is disabled.
 
-Layout, colors, typography, and responsive rules are retained from the old site.
-Pandoc's highlighter differs from Shiki, so individual token colors can differ.
 Original gallery photos are served directly; no image optimization pipeline runs.
 Giscus is loaded directly on article pages, without React.
 

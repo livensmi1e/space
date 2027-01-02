@@ -2,8 +2,8 @@
 title: "Basic SSH Agent on Powershell"
 date: "2025-02-16"
 time: "10:59 PM"
-description: "These are my notes to use ssh agent on powershell because I need agent forward feature when use ssh"
-tags: ["antlr4"]
+description: "Starting the SSH agent in PowerShell and setting up agent forwarding."
+tags: ["scripting"]
 ---
 
 ## Commands
@@ -40,6 +40,6 @@ ssh-add -L
 ssh -T git@github.com
 ```
 
-I will get `Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.`
+A successful check prints `Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.`
 
 Then configure `./ssh/config` to use forward agent and finally ssh to the server.

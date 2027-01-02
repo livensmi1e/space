@@ -2,9 +2,11 @@
 title: "Awesome music player"
 date: "2026-02-20"
 time: "16:20 PM"
-description: "With the help of LLM, I have an awesome music player sits on the front of my website, playing Country Road by John Denver."
+description: "Building a music player with the HTML audio element and a few JavaScript events."
 tags: ["experience"]
 ---
+
+The player is on the [homepage](../../#music). These notes cover the original controls.
 
 ## Logic
 
@@ -14,7 +16,7 @@ For every simple working music player, we need to handle 4 things:
 3. Display current time when song being played
 4. Display max duration time of the song
 
-Here is my working version (of course the credits goes to LLMs):
+The first working version came together with help from LLMs.
 
 ```js
 document.addEventListener("DOMContentLoaded", () => {
@@ -56,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
-I won't comment which part, as an exercise for me whenever I read the code.
+Tracing the event handlers is a good exercise on a reread.
 
 And the HTML looks like this:
 

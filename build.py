@@ -17,8 +17,29 @@ from tempfile import TemporaryDirectory
 SITE = Path("site")
 TEMPLATES = Path("templates")
 PAGE_SIZE = 10
+GO_POSTS = (
+    "moving-from-echo-to-net-http",
+    "write-finite-state-machine",
+    "learn-to-write-lexer-and-parser",
+)
+TOPICS = {
+    "net/http": "Go",
+    "antlr4": "Parsers and state machines",
+    "fsm": "Parsers and state machines",
+    "language": "Parsers and state machines",
+    "cloud": "Homelab and infrastructure",
+    "homelab": "Homelab and infrastructure",
+    "mqtt": "Homelab and infrastructure",
+    "security": "Homelab and infrastructure",
+    "discord-bot": "Tools and scripting",
+    "judge0": "Tools and scripting",
+    "scripting": "Tools and scripting",
+    "blog": "Personal notes and talks",
+    "experience": "Personal notes and talks",
+    "swe": "Personal notes and talks",
+    "writing": "Personal notes and talks",
+}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-DIVIDER = '    <div><hr class="divider" /></div>'
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -34,7 +55,7 @@ def build_post(source, output, *, collect_metadata):
         "--from=markdown+autolink_bare_uris+pipe_tables+task_lists+strikeout"
         "+lists_without_preceding_blankline-implicit_figures",
         "--to=html5", "--standalone", f"--template={TEMPLATES / 'post.html'}",
-        "--toc", "--toc-depth=3", "--highlight-style=pygments",
+        "--toc", "--toc-depth=3",
         "--katex=../../assets/vendor/katex/", f"--output={output}",
     ]
     if collect_metadata:
@@ -62,66 +83,76 @@ def read_post(source, staged_article):
         "slug": source.stem,
         "title": escape(metadata["title"] or source.stem),
         "description": escape(metadata["description"]),
-        "time": escape(metadata["time"]),
         "display_date": escape(display_date),
         "sort_date": sort_date,
     }
 
 
-def render_preview(post, root):
-    url = f'{root}writings/{post["slug"]}/'
-    title = post["title"]
-    if post["draft"]:
-        title = f"[wip] {title}"
-    metadata = f'<span>{post["display_date"]}</span>'
-    if post["time"]:
-        metadata += f' <span>|</span> <span>{post["time"]}</span>'
-    return f"""    <article class="preview">
-      <h3 class="preview__title"><a href="{url}">{title}</a></h3>
-      <div class="preview__meta">{metadata}</div>
-      <p class="preview__text">{post["description"]}</p>
-      <p class="rm__link"><a href="{url}" aria-label="Read {title}">Read?</a></p>
-    </article>
-{DIVIDER}"""
+def render_list(posts, prefix, *, summaries=True):
+    lines = ['      <ul class="post-list">']
+    for post in posts:
+        url = f'{prefix}{post["slug"]}/'
+        status = " · [wip]" if post["draft"] else ""
+        lines.extend([
+            "        <li>",
+            f'          <a href="{url}">{post["title"]}</a>',
+            f'          <span class="post-date">{post["display_date"]}{status}</span>',
+        ])
+        if summaries and post["description"]:
+            lines.append(f'          <p>{post["description"]}</p>')
+        lines.append("        </li>")
+    lines.append("      </ul>")
+    return "\n".join(lines)
 
 
-def render_paginator(page, total, root):
+def render_home(posts):
+    published = {post["slug"]: post for post in posts if not post["draft"]}
+    selected = {slug: published[slug] for slug in GO_POSTS if slug in published}
+    recent = [post for post in posts if post["slug"] not in selected][:5]
+    sections = ["""      <div class="home-notes">
+        <figure>
+          <blockquote>
+            <p>“Good morning, and in case I don't see ya, good afternoon, good evening, and good night.”</p>
+          </blockquote>
+          <figcaption>— Truman</figcaption>
+        </figure>
+        <figure id="music">
+          <figcaption>“Take Me Home, Country Roads” by John Denver</figcaption>
+          <audio controls preload="none" src="./assets/country-roads-john-denver.mp3"></audio>
+        </figure>
+      </div>"""]
+    if selected:
+        sections.extend(["      <h2>Let's Go</h2>", render_list(selected.values(), "./writings/")])
+    if recent:
+        sections.extend(["      <h2>Recent writing</h2>", render_list(recent, "./writings/")])
+    sections.append('      <p class="archive-link"><a href="./writings/">All writings</a></p>')
+    return "\n".join(sections)
+
+
+def render_paginator(page, total):
     def link(label, number):
         if not 1 <= number <= total:
-            return f'      <a class="paginator__nav paginator__nav--disable"><span>{label}</span></a>'
-        url = root if number == 1 else f"{root}writings/pages/{number}/"
-        return f'      <a href="{url}" class="paginator__nav"><span>{label}</span></a>'
+            return f"        <span>{label}</span>"
+        return f'        <a href="../{number}/">{label}</a>'
 
-    return f"""    <section class="paginator">
-{link("Prev", page - 1)}
-      <span>{page} / {total}</span>
+    return f"""      <nav class="paginator" aria-label="Pages">
+{link("Previous", page - 1)}
+        <span>{page} / {total}</span>
 {link("Next", page + 1)}
-    </section>
-{DIVIDER}"""
+      </nav>"""
 
 
-def render_tags(posts):
+def render_topics(posts):
     groups = {}
     for post in posts:
-        for tag in dict.fromkeys(post["tags"] or [""]):
-            groups.setdefault(tag, []).append(post)
+        topics = {TOPICS.get(tag, tag) for tag in post["tags"] if tag}
+        for topic in topics or {"Untagged"}:
+            groups.setdefault(topic, []).append(post)
 
     sections = []
-    for tag, entries in sorted(groups.items()):
-        heading = f"#{escape(tag)}" if tag else "Untagged"
-        items = "\n".join(
-            f"""          <div class="writings__item">
-            <span class="item__date">{post["display_date"]}</span>
-            <span><a href="{post["slug"]}/">{post["title"]}</a></span>
-          </div>"""
-            for post in entries
-        )
-        sections.append(f"""      <section class="writings">
-        <h3 class="writings__tag">{heading}</h3>
-        <div class="writings__list">
-{items}
-        </div>
-      </section>""")
+    for topic in sorted(groups, key=lambda label: (label.casefold(), label)):
+        sections.append(f"      <h2>{escape(topic)}</h2>")
+        sections.append(render_list(groups[topic], "./", summaries=False))
     return "\n".join(sections)
 
 
@@ -130,27 +161,42 @@ def stage_listings(stage, posts):
     total = max(1, (len(posts) + PAGE_SIZE - 1) // PAGE_SIZE)
     template = Template((TEMPLATES / "posts.html").read_text(encoding="utf-8"))
 
-    # Keep the original page-one URL for bookmarks.
     for page in range(total + 1):
-        number = max(page, 1)
-        name = f"writings/pages/{number}" if page else "index"
+        name = f"writings/pages/{page}" if page else "index"
         root = "../../../" if page else "./"
-        posts_on_page = posts[(number - 1) * PAGE_SIZE:number * PAGE_SIZE]
-        content = [render_preview(post, root) for post in posts_on_page]
-        if total > 1:
-            content.append(render_paginator(number, total, root))
+        if page:
+            title = "Writings by date | livensmi1e"
+            content = [
+                "      <h1>Writings by date</h1>",
+                '      <p><a href="../../">Browse by topic</a></p>',
+                render_list(posts[(page - 1) * PAGE_SIZE:page * PAGE_SIZE], "../../"),
+            ]
+            if total > 1:
+                content.append(render_paginator(page, total))
+        else:
+            title = "livensmi1e"
+            content = [render_home(posts)]
         path = Path(name) / "index.html" if page else Path("index.html")
         output = stage / path
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(
-            template.substitute(page=name, root=root, post_list="\n".join(content)),
+            template.substitute(page=name, root=root, title=title, content="\n".join(content)),
             encoding="utf-8",
         )
         yield path
 
     path = Path("writings/index.html")
-    template = Template((TEMPLATES / "writings.html").read_text(encoding="utf-8"))
-    (stage / path).write_text(template.substitute(tag_list=render_tags(posts)), encoding="utf-8")
+    content = [
+        "      <h1>Writings</h1>",
+        '      <p><a href="pages/1/">Browse by date</a></p>',
+        render_topics(posts),
+    ]
+    (stage / path).write_text(
+        template.substitute(
+            page="writings", root="../", title="Writings | livensmi1e", content="\n".join(content),
+        ),
+        encoding="utf-8",
+    )
     yield path
 
 

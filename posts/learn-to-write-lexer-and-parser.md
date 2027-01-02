@@ -2,17 +2,17 @@
 title: "Learn to write simple JSON lexer and parer"
 date: "2025-03-23"
 time: "09:30 AM"
-description: "My note of learning how to implement incomplete json lexer, parser. Everything I write here is just for myself."
+description: "Notes on turning JSON text into tokens with state functions, then parsing those tokens in Go."
 tags: ["language"]
 ---
 
 ## Lexer
 
-I wonder how to write a lexer. I know basic terminologies, there role in programming, but all of the behind the scene are blackbox to me. Fortunately, after searching for a while, I found this wonderful 3 part blog posts [Writing a Lexer and Parser in Go](https://adampresley.github.io/2015/05/12/writing-a-lexer-and-parser-in-go-part-2.html). And in the post, the author has mentioned a talk from Rob Pike. This talk is mind blowing, it gives me insight, how genenal lexer works. And also in this talk, he introduces new technique to implement lexer, in which he calls state function.
+How does a lexer turn text into tokens? The terminology was familiar, but what happened behind the scenes was a black box. The three-part series [Writing a Lexer and Parser in Go](https://adampresley.github.io/2015/05/12/writing-a-lexer-and-parser-in-go-part-2.html) led to Rob Pike's talk on lexical scanning. That's where the idea of using state functions clicked.
 
-It took me 6 or 7 times to rewatch the video. Each time, I understanded something he says. Also I found the source code for the Go template system that he talks about. Shit, first time I can look at an pro open source code and understand it, although not completely.
+The talk took six or seven viewings, with something new clicking each time. Then came the source for Go's template lexer. Being able to follow even a little of that code for the first time felt pretty good.
 
-The idea is that maintaining the state and action for the lexer, so the lexer does not lose information which it has just found about the current state (actually I don't clearly understand this line :D). So we use a state function, which capture the both state and do something on this state, then return the next expected state.
+Each state function handles the work for its current state and returns the next function to run. That part made sense before the broader idea of how the lexer keeps track of its state did. :D
 
 But first, we has to design our token structure. Here is one of theme
 
@@ -136,7 +136,7 @@ func lexBeginArray(l *Lexer) lexFn {
 }
 ```
 
-And if it sees the rune is a digit, it expects that this must be number, so it calls `lexNumber`. This function was hard for me. But with the help of gpt, I managed to make it works. First we will look at the json grammar for number:
+When the lexer sees a digit, it calls `lexNumber`. This was the tricky function. GPT helped turn the JSON number grammar below into working code.
 
 ```
 number = [ minus ] int [ frac ] [ exp ]
@@ -198,13 +198,13 @@ Because everything except 6 structural characters in json is value, so we return
 
 ## Parser
 
-This also a chanllenging part. I had to read the Dragon book, found some ideas, prompt gpt, found related posts.
+The parser was another sticking point. The Dragon Book, related posts, and a few GPT prompts helped get it moving.
 
-And yay, in the Dragon book, I found an simple (insufficient) algorithm called `recursive descent parsing`. It works in top down manner. To understand it, we has to understand context free grammar.
+The Dragon Book introduced recursive descent parsing, a simple top-down approach. A context-free grammar is the starting point for understanding it.
 
 ![algo](../../assets/images/writings/algo.png)
 
-Finally, this is my parser
+Here is the parser.
 
 ```go
 type Parser struct {
@@ -214,7 +214,7 @@ type Parser struct {
 }
 ```
 
-Again, the grammar says that (in my rewritten anltr4)
+Here is the grammar rewritten in ANTLR.
 
 ```
 json: value;
@@ -270,15 +270,15 @@ But if we look at it, we note that the function kinds of different from the algo
 
 ## Test
 
-In this project, I also learn go testing. Just write the function `TestXXXX` where XXXX is the package name and put in the file `xxxx_test.go`.
+This was also a first go at testing in Go. The test functions follow the `TestXXXX` naming pattern and live in an `xxxx_test.go` file.
 
-I learn the term `table-driven test`, which just manually create a table of testcases and run for each of this in a for loop.
+A table-driven test collects the cases in a table and loops over them.
 
 Finally, we can run `go test internal/lexer/ -v`.
 
 ## Thought
 
-I know this is incomplete, and is nothing compare to the programming world. But I am still proud of myself. There are so much to learn, just hope that I find joy and fun doing it. That is my ultimate goal.
+The parser is incomplete, and there's plenty left to learn. I'm glad this little version works. The point is to keep having fun figuring things out.
 
 ## Reference
 

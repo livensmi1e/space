@@ -2,24 +2,24 @@
 title: "Learn how to implement finite state machine"
 date: "2025-03-31"
 time: "10:10 AM"
-description: "Finite state machine is an interesting concept, I learned long ago but only in theory. Now I have chance to actually explore how it can be implemented."
+description: "Representing states, transitions, events, and callbacks in a reusable state machine."
 tags: ["fsm"]
 ---
 
 ## Ideate
 
-I want to build fsm that can be:
+The goal was a finite state machine with a few properties.
 
 - General - can be used in any usecase
 - Support state, transition rule, trigger event and most importantly callback function
 - Expose clean public API
-- Later on, as I read blogs, I want it can be visualized on tools like drawio, mermaid,...
+- Leave room to visualize it later with draw.io or Mermaid.
 
-## What I learned
+## Designing the machine {#what-i-learned}
 
-This project is surprisingly short in time, I finished in just one day, not counting the idea day. The reason is there is one blog post that does most, very detailed, comprehensive and I just followed along.
+The implementation came together in a day, after a day spent on the idea. The Go state machine article in the references did much of the heavy lifting.
 
-I first need to imagine, try to understand how to design data structure for storing state and event. One common way is using map in go. But even using map, we also have more than one way to store it.
+The first question was how to store states and events. Go maps are a natural fit, and there are a couple of ways to lay out the data.
 
 This is way for internal store.
 
@@ -67,7 +67,7 @@ type State interface {
 }
 ```
 
-One drawback is that we have fixed number of callbacks, we cannot define more callback for more stimuslus, like if state A to state B, the callback X will be called, if state C to state B, callback Y will be called. But I accept this.
+This design uses a fixed set of callbacks. For example, it can't call X for A → B and Y for C → B. That trade-off was fine for this version.
 
 The most important logic here are:
 
@@ -96,7 +96,7 @@ func (m *machine) getNextState(event Event) State {
 }
 ```
 
-Also, I explore how to use builder pattern for nice, clean create function.
+The builder pattern makes it easier to read the code that sets up a machine.
 
 ```go
 type MachineBuilder struct {
@@ -156,7 +156,7 @@ func (b *MachineBuilder) Build() (Machine, error) {
 }
 ```
 
-I also have serious time reading mermaid docs on state diagram.
+The Mermaid state diagram docs took a while to get through. The result is below.
 
 ## Result
 

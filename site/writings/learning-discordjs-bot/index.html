@@ -3,43 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="What I learn from developing a
-discord bot to execute source code remotely" />
+    <meta name="description" content="Notes on building a Discord bot
+that runs code snippets through Judge0." />
     <title>Learn how to code Discord bot | livensmi1e</title>
     <link rel="icon" href="../../assets/favicon.JPG" />
-    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="../../assets/style.css" />
-
-
     <script src="../../assets/script.js" defer></script>
+
+
   </head>
   <body data-page="post">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="../../">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-
-      <ul class="navbar">
-        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
-        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
-        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="../../">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="../../writings/">/writings</a>
+        <a href="../../photos/">/photos</a>
+        <a href="../../ideas/">/ideas</a>
+        <a href="../../misc/">/misc</a>
+      </nav>
     </header>
 
-    <div><hr class="divider" /></div>
     <main class="markdown">
       <h1 class="markdown__title">Learn how to code Discord bot</h1>
-      <div class="markdown__meta">
-        <span>Written at:</span><span>2025-02-08</span><span>|</span
-        ><span>11:55 PM</span>
-      </div>
-      <p class="markdown__desc">What I learn from developing a discord
-bot to execute source code remotely</p>
+      <p class="post-date">2025-02-08</p>
+      <p>Notes on building a Discord bot that runs code snippets through
+Judge0.</p>
             <details>
         <summary>Table of Contents</summary>
         <ul>
@@ -53,13 +41,12 @@ bot to execute source code remotely</p>
         </ul>
       </details>
        <h2 id="tech">Tech</h2>
-<p>I used Judge0 for Code Execution. This project is wonderful. I just
-hope that one day I can understand this project thoroughly.</p>
-<p>For Discord bot, I use Discord.js which is a wrapper for Discord API,
-to help making bot easier.</p>
+<p>Judge0 runs the submitted code. Its internals are worth coming back
+to.</p>
+<p>Discord.js wraps the Discord API and handles the bot side.</p>
 <h2 id="projects-to-learn-from">Projects to learn from</h2>
-<p>As a beginner, I also found some wonderful repositories to read,
-understand, learn from them. These are:</p>
+<p>These repositories are good starting points for reading real bot
+code.</p>
 <ul>
 <li><a
 href="https://github.com/anhhung04/teacher_assistant_discord_bot">anhhung04/teacher_assistant_discord_bot</a></li>
@@ -71,32 +58,29 @@ href="https://github.com/judge0/discord-bot">judge0/discord-bot</a></li>
 href="https://github.com/engineer-man/piston-bot">engineer-man/piston-bot</a></li>
 </ul>
 <h2 id="idea">Idea</h2>
-<p>I always like discord embed view, it is actractive, elegant. I also
-want something cool, like execute code. So this is a good
+<p>A Discord embed gives the result a clean place to live. Running a
+snippet and seeing its output right in the channel seemed like a fun
 combination.</p>
 <h2 id="process">Process</h2>
-<p>First, I found out that if using slash command in discord, it would
-has better support when typing, because this is a feature specific to
-Discord. To use slash command (true slash command), we has to register
-to Discord.</p>
-<p>But this is somewhat annoying, and finally I discovered that I can
-you just message to mimic slash command, just
-<code>/some message</code>. Doing this, the command is treated as normal
-message and we will do the rest on our own, like parsing command.</p>
-<p>I chose a 12 dollar Digital Ocean VPS to host Judge0 because the 4
-dollar doesn’t has enough RAM (not sure yet). Their docs are nice, but
-the language info is not correct. A litle tiring of finding the right
-language id.</p>
+<p>Discord’s built-in slash commands help users as they type. They also
+need to be registered with Discord.</p>
+<p>For this experiment, an ordinary message such as
+<code>/some message</code> was simpler. Discord treats it as a regular
+message and the bot parses the command.</p>
+<p>A $12 DigitalOcean VPS hosted Judge0. The $4 option looked short on
+RAM, though I didn’t confirm that. The Judge0 docs were helpful overall.
+Finding the right language ID took some digging because the documented
+values didn’t match the setup.</p>
 <h2 id="learned">Learned</h2>
-<p>I learned how to read docs, how to use Redis, Discordjs, Judge0, and
-learn how to create nice embed in discord, know the logic of making a
-bot.</p>
+<p>The useful part was seeing how the pieces fit together, from reading
+the docs to working with Redis, Discord.js, Judge0, and Discord
+embeds.</p>
 <h2 id="result">Result</h2>
 <p><img src="../../assets/images/writings/code-exec.png"
 alt="Run command" /></p>
 <p><img src="../../assets/images/writings/code-stat.png"
 alt="Stat commad" /></p>
-      <script
+      <!-- <script
         src="https://giscus.app/client.js"
         data-repo="livensmi1e/space"
         data-repo-id="R_kgDONjwlNQ"
@@ -110,25 +94,15 @@ alt="Stat commad" /></p>
         data-lang="en"
         crossorigin="anonymous"
         async
-      ></script>
+      ></script> -->
     </main>
-    <div><hr class="divider" /></div>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span>
-          <a href="https://github.com/livensmi1e/space">/github</a>
-        </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
-
-    <div class="snow" aria-hidden="true">
-    </div>
   </body>
 </html>

@@ -6,126 +6,62 @@
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="Notes, photos, and memories from livensmi1e's learning journey." />
     <link rel="icon" type="image/jpg" href="../../../assets/favicon.JPG" />
-    <title>livensmi1e</title>
-    <script>document.documentElement.classList.add("js");</script>
+    <title>Writings by date | livensmi1e</title>
     <link rel="stylesheet" href="../../../assets/style.css" />
     <script src="../../../assets/script.js" defer></script>
   </head>
   <body data-page="writings/pages/2">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="../../../">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-      <ul class="navbar">
-        <li><a class="navbar__link" href="../../../writings/">/writings</a></li>
-        <li><a class="navbar__link" href="../../../photos/">/photos</a></li>
-        <li><a class="navbar__link" href="../../../ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="../../../misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="../../../">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="../../../writings/">/writings</a>
+        <a href="../../../photos/">/photos</a>
+        <a href="../../../ideas/">/ideas</a>
+        <a href="../../../misc/">/misc</a>
+      </nav>
     </header>
-    <main>
-    <div><hr class="divider" /></div>
-    <section class="hero">
-      <p class="hero__title">~ words & memories ~</p>
-      <p class="hero__description">
-        Welcome! I share my learning journey, besides my   
-        <a href="https://placetohidee.blogspot.com" target="_blank">daily blog</a
-        >.
-      </p>
-      <div class="hero__quote">
-        <p class="quote">
-          <span class="quote__head"
-            >&#x201C;Good morning, and in case I don't see ya,</span
-          >
-          <span class="quote__tail">
-            good afternoon, good evening, and good night.&#x201D;</span
-          >
-        </p>
-        <p class="quote__author">&mdash; Truman</p>
-      </div>
-      <div class="hero__music">
-        <button class="music__btn" id="playBtn" aria-label="Play">></button>
-        <input
-          type="range"
-          id="progress"
-          aria-label="Song playback position"
-          value="0"
-          step="0.1"
-          min="0"
-          class="music__progress"
-        />
-        <span class="music__time">
-          <span id="current">0</span> <span class="music__divider">/</span>
-          <span id="duration">0</span>
-        </span>
-        <audio id="audio" preload="none" src="../../../assets/country-roads-john-denver.mp3"></audio>
-        |
-        <p>
-          <a
-            href="https://www.youtube.com/watch?v=1vrEljMfXYo&list=RDV1bFr2SWP1I&index=4"
-            target="_blank"
-            >by John Denver</a
-          >
-        </p>
-      </div>
-    </section>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/start-ssh-agent-on-pwd/">Basic SSH Agent on Powershell</a></h3>
-      <div class="preview__meta"><span>16 Feb 2025</span> <span>|</span> <span>10:59 PM</span></div>
-      <p class="preview__text">These are my notes to use ssh agent on powershell because I need agent forward feature when use ssh</p>
-      <p class="rm__link"><a href="../../../writings/start-ssh-agent-on-pwd/" aria-label="Read Basic SSH Agent on Powershell">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/learning-discordjs-bot/">Learn how to code Discord bot</a></h3>
-      <div class="preview__meta"><span>08 Feb 2025</span> <span>|</span> <span>11:55 PM</span></div>
-      <p class="preview__text">What I learn from developing a discord bot to execute source code remotely</p>
-      <p class="rm__link"><a href="../../../writings/learning-discordjs-bot/" aria-label="Read Learn how to code Discord bot">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/first-step-into-powershell/">My first step in using Powershell</a></h3>
-      <div class="preview__meta"><span>28 Jan 2025</span> <span>|</span> <span>09:50 AM</span></div>
-      <p class="preview__text">I need to clean temp files quicker and makes powershell looks more interesting without using Oh My Posh module</p>
-      <p class="rm__link"><a href="../../../writings/first-step-into-powershell/" aria-label="Read My first step in using Powershell">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/get-over-storage-hell/">How I get over storage hell</a></h3>
-      <div class="preview__meta"><span>24 Jan 2025</span> <span>|</span> <span>10:10 AM</span></div>
-      <p class="preview__text">My C Drive becomes red over the past 3 months and I now finally solve it by resetting :)</p>
-      <p class="rm__link"><a href="../../../writings/get-over-storage-hell/" aria-label="Read How I get over storage hell">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/my-first-note/">My first writing</a></h3>
-      <div class="preview__meta"><span>02 Jan 2025</span> <span>|</span> <span>02:15 AM</span></div>
-      <p class="preview__text">This is the first writing of my new blog</p>
-      <p class="rm__link"><a href="../../../writings/my-first-note/" aria-label="Read My first writing">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <section class="paginator">
-      <a href="../../../" class="paginator__nav"><span>Prev</span></a>
-      <span>2 / 2</span>
-      <a class="paginator__nav paginator__nav--disable"><span>Next</span></a>
-    </section>
-    <div><hr class="divider" /></div>
+    <main class="listing">
+      <h1>Writings by date</h1>
+      <p><a href="../../">Browse by topic</a></p>
+      <ul class="post-list">
+        <li>
+          <a href="../../start-ssh-agent-on-pwd/">Basic SSH Agent on Powershell</a>
+          <span class="post-date">16 Feb 2025</span>
+          <p>Starting the SSH agent in PowerShell and setting up agent forwarding.</p>
+        </li>
+        <li>
+          <a href="../../learning-discordjs-bot/">Learn how to code Discord bot</a>
+          <span class="post-date">08 Feb 2025</span>
+          <p>Notes on building a Discord bot that runs code snippets through Judge0.</p>
+        </li>
+        <li>
+          <a href="../../first-step-into-powershell/">My first step in using Powershell</a>
+          <span class="post-date">28 Jan 2025</span>
+          <p>Cleaning temporary files with PowerShell and setting up a Bash-style prompt without Oh My Posh.</p>
+        </li>
+        <li>
+          <a href="../../get-over-storage-hell/">How I get over storage hell</a>
+          <span class="post-date">24 Jan 2025</span>
+          <p>Three months with a nearly full C drive led to a Windows reset and a fresh setup.</p>
+        </li>
+        <li>
+          <a href="../../my-first-note/">My first writing</a>
+          <span class="post-date">02 Jan 2025</span>
+          <p>A first post and a place to try out Markdown while building the blog with Astro.</p>
+        </li>
+      </ul>
+      <nav class="paginator" aria-label="Pages">
+        <a href="../1/">Previous</a>
+        <span>2 / 2</span>
+        <span>Next</span>
+      </nav>
     </main>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span> <a href="https://github.com/livensmi1e/space">/github</a> </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
   </body>

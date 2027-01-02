@@ -2,13 +2,13 @@
 title: "How to install antlr4 on Ubuntu 22.04"
 date: "2025-02-16"
 time: "10:48 PM"
-description: "I asked GPT and followed it, so I want to take note these steps"
+description: "Setting up ANTLR 4.9.2, Java 11, and the Python runtime on Ubuntu 22.04."
 tags: ["antlr4"]
 ---
 
 ## Motive
 
-I want to test my assignment on Linux environment, so I used a VPS on Digital Ocean. I am very bad at installing things, software and clis. So I asked GPT for help.
+The assignment needed testing on Linux, so a DigitalOcean VPS provided an Ubuntu environment. The steps below came out of that setup, with some help from GPT.
 
 ## Steps
 

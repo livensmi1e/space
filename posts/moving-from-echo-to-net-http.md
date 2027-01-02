@@ -2,19 +2,19 @@
 title: "Moving from Echo framework to net/http standard library in Go"
 date: "2026-02-18"
 time: "10:37 PM"
-description: "I realised that I know nothing about Go standard libraries, so I try not to use external frameworks and write code using as much standard libraries as possible to understand what other people say `Go std libs are powerful`"
+description: "Routing with ServeMux, Handle, and HandleFunc after moving off Echo."
 tags: ["net/http"]
 ---
 
 ## Why
 
-My first experience with backend development in Go is with Echo. It is great. But the downside is I understand nothing about the internal things. Because every web framework in go depends on net/http, so I thinked maybe I should learn net/http.
+Echo was a good way to get started with Go backends. It also left a question open. How does routing work in the standard library?
 
 This article only covers the server side of the package, `net/http` also contains code for client side to make request.
 
 ## Difficulties
 
-There are serveral challenges, first is what is ServeMux, then what is the different between Handle and HandleFunc, also how to group api routes. My buddy gpt and gemini does a great job guiding me.
+The first questions were how `ServeMux` works, when to use `Handle` or `HandleFunc`, and how to group API routes. GPT and Gemini helped trace those pieces.
 
 ## Handlers
 
@@ -82,7 +82,7 @@ func (h *apiHandler) helloWorld(w http.ResponseWriter, r *http.Request) {
 
 After defining mux and registering routes, we have one work to do: define a HTTP Server.
 
-HTTP server will have a handler to handle request, by default it will use the `http.DefaultServeMux`. Its job, as I imagine, is to listen/manage connections from client, then the routing job belongs to the handler.
+The HTTP server handles client connections and passes requests to a handler. The handler takes care of routing. If no handler is set, the server uses `http.DefaultServeMux`.
 
 Let's look at the struct:
 
@@ -143,11 +143,11 @@ func (f HandlerFunc) ServeHTTP(w ResponseWriter, r *Request) {
 
 ## Future learnings
 
-I would like to spend more time reading the internal code of this package as there is so much thing to learn. Understand even just the logic of the multiplexer is a wonderful achievement for me :)
+Next up is a closer read of the `net/http` source. Understanding the multiplexer alone would make for a good afternoon. :)
 
 ## Resources
 
-I myself should read these articles:
+Further reading
 - https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/
 - https://blog.birdor.com/go-net-http-internals-deep-dive/
 - https://deepwiki.com/cloudflare/go/5.1-http-client-and-server

@@ -6,161 +6,84 @@
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="Notes, photos, and memories from livensmi1e's learning journey." />
     <link rel="icon" type="image/jpg" href="../../../assets/favicon.JPG" />
-    <title>livensmi1e</title>
-    <script>document.documentElement.classList.add("js");</script>
+    <title>Writings by date | livensmi1e</title>
     <link rel="stylesheet" href="../../../assets/style.css" />
     <script src="../../../assets/script.js" defer></script>
   </head>
   <body data-page="writings/pages/1">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="../../../">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-      <ul class="navbar">
-        <li><a class="navbar__link" href="../../../writings/">/writings</a></li>
-        <li><a class="navbar__link" href="../../../photos/">/photos</a></li>
-        <li><a class="navbar__link" href="../../../ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="../../../misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="../../../">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="../../../writings/">/writings</a>
+        <a href="../../../photos/">/photos</a>
+        <a href="../../../ideas/">/ideas</a>
+        <a href="../../../misc/">/misc</a>
+      </nav>
     </header>
-    <main>
-    <div><hr class="divider" /></div>
-    <section class="hero">
-      <p class="hero__title">~ words & memories ~</p>
-      <p class="hero__description">
-        Welcome! I share my learning journey, besides my   
-        <a href="https://placetohidee.blogspot.com" target="_blank">daily blog</a
-        >.
-      </p>
-      <div class="hero__quote">
-        <p class="quote">
-          <span class="quote__head"
-            >&#x201C;Good morning, and in case I don't see ya,</span
-          >
-          <span class="quote__tail">
-            good afternoon, good evening, and good night.&#x201D;</span
-          >
-        </p>
-        <p class="quote__author">&mdash; Truman</p>
-      </div>
-      <div class="hero__music">
-        <button class="music__btn" id="playBtn" aria-label="Play">></button>
-        <input
-          type="range"
-          id="progress"
-          aria-label="Song playback position"
-          value="0"
-          step="0.1"
-          min="0"
-          class="music__progress"
-        />
-        <span class="music__time">
-          <span id="current">0</span> <span class="music__divider">/</span>
-          <span id="duration">0</span>
-        </span>
-        <audio id="audio" preload="none" src="../../../assets/country-roads-john-denver.mp3"></audio>
-        |
-        <p>
-          <a
-            href="https://www.youtube.com/watch?v=1vrEljMfXYo&list=RDV1bFr2SWP1I&index=4"
-            target="_blank"
-            >by John Denver</a
-          >
-        </p>
-      </div>
-    </section>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/software-engineer-lecture-given-by-mr-rob-pike/">[wip] Software engineer lecture given by Mr. Rob Pike</a></h3>
-      <div class="preview__meta"><span>21 Feb 2026</span> <span>|</span> <span>10:18 PM</span></div>
-      <p class="preview__text"></p>
-      <p class="rm__link"><a href="../../../writings/software-engineer-lecture-given-by-mr-rob-pike/" aria-label="Read [wip] Software engineer lecture given by Mr. Rob Pike">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/making-awesome-music-player/">Awesome music player</a></h3>
-      <div class="preview__meta"><span>20 Feb 2026</span> <span>|</span> <span>16:20 PM</span></div>
-      <p class="preview__text">With the help of LLM, I have an awesome music player sits on the front of my website, playing Country Road by John Denver.</p>
-      <p class="rm__link"><a href="../../../writings/making-awesome-music-player/" aria-label="Read Awesome music player">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/homelab-is-cool-isnt-it/">Homelab is cool, isn’t it?</a></h3>
-      <div class="preview__meta"><span>18 Feb 2026</span> <span>|</span> <span>10:37 PM</span></div>
-      <p class="preview__text"></p>
-      <p class="rm__link"><a href="../../../writings/homelab-is-cool-isnt-it/" aria-label="Read Homelab is cool, isn’t it?">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/moving-from-echo-to-net-http/">Moving from Echo framework to net/http standard library in Go</a></h3>
-      <div class="preview__meta"><span>18 Feb 2026</span> <span>|</span> <span>10:37 PM</span></div>
-      <p class="preview__text">I realised that I know nothing about Go standard libraries, so I try not to use external frameworks and write code using as much standard libraries as possible to understand what other people say Go std libs are powerful</p>
-      <p class="rm__link"><a href="../../../writings/moving-from-echo-to-net-http/" aria-label="Read Moving from Echo framework to net/http standard library in Go">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/6-months-with-aws/">[wip] 6 months with AWS</a></h3>
-      <div class="preview__meta"><span>27 Sep 2025</span> <span>|</span> <span>20:13 PM</span></div>
-      <p class="preview__text">For the past 6 months, I have had a chance to learn/work with AWS, my first cloud provider platform. Note that I am not favor of this infra or another like GCP, Azure. I just note for myself (and probably you) on using AWS, things I have learned. I guess the valuable point after reading this article is general concepts, ideas on cloud environments.</p>
-      <p class="rm__link"><a href="../../../writings/6-months-with-aws/" aria-label="Read [wip] 6 months with AWS">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/write-finite-state-machine/">Learn how to implement finite state machine</a></h3>
-      <div class="preview__meta"><span>31 Mar 2025</span> <span>|</span> <span>10:10 AM</span></div>
-      <p class="preview__text">Finite state machine is an interesting concept, I learned long ago but only in theory. Now I have chance to actually explore how it can be implemented.</p>
-      <p class="rm__link"><a href="../../../writings/write-finite-state-machine/" aria-label="Read Learn how to implement finite state machine">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/learn-to-write-lexer-and-parser/">Learn to write simple JSON lexer and parer</a></h3>
-      <div class="preview__meta"><span>23 Mar 2025</span> <span>|</span> <span>09:30 AM</span></div>
-      <p class="preview__text">My note of learning how to implement incomplete json lexer, parser. Everything I write here is just for myself.</p>
-      <p class="rm__link"><a href="../../../writings/learn-to-write-lexer-and-parser/" aria-label="Read Learn to write simple JSON lexer and parer">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/first-experience-got-hacked/">My first time got Ransom Attack</a></h3>
-      <div class="preview__meta"><span>16 Mar 2025</span> <span>|</span> <span>10:36 PM</span></div>
-      <p class="preview__text">My database data being deleted and hacker want me to pay money to get back data</p>
-      <p class="rm__link"><a href="../../../writings/first-experience-got-hacked/" aria-label="Read My first time got Ransom Attack">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/note-on-working-with-mqtt-mosquitto/">Setup mqtt broker Mosquitto</a></h3>
-      <div class="preview__meta"><span>16 Mar 2025</span> <span>|</span> <span>10:43 PM</span></div>
-      <p class="preview__text"></p>
-      <p class="rm__link"><a href="../../../writings/note-on-working-with-mqtt-mosquitto/" aria-label="Read Setup mqtt broker Mosquitto">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <article class="preview">
-      <h3 class="preview__title"><a href="../../../writings/install-antlr4-on-ubuntu/">How to install antlr4 on Ubuntu 22.04</a></h3>
-      <div class="preview__meta"><span>16 Feb 2025</span> <span>|</span> <span>10:48 PM</span></div>
-      <p class="preview__text">I asked GPT and followed it, so I want to take note these steps</p>
-      <p class="rm__link"><a href="../../../writings/install-antlr4-on-ubuntu/" aria-label="Read How to install antlr4 on Ubuntu 22.04">Read?</a></p>
-    </article>
-    <div><hr class="divider" /></div>
-    <section class="paginator">
-      <a class="paginator__nav paginator__nav--disable"><span>Prev</span></a>
-      <span>1 / 2</span>
-      <a href="../../../writings/pages/2/" class="paginator__nav"><span>Next</span></a>
-    </section>
-    <div><hr class="divider" /></div>
+    <main class="listing">
+      <h1>Writings by date</h1>
+      <p><a href="../../">Browse by topic</a></p>
+      <ul class="post-list">
+        <li>
+          <a href="../../software-engineer-lecture-given-by-mr-rob-pike/">Software engineer lecture given by Mr. Rob Pike</a>
+          <span class="post-date">21 Feb 2026 · [wip]</span>
+        </li>
+        <li>
+          <a href="../../making-awesome-music-player/">Awesome music player</a>
+          <span class="post-date">20 Feb 2026</span>
+          <p>Building a music player with the HTML audio element and a few JavaScript events.</p>
+        </li>
+        <li>
+          <a href="../../homelab-is-cool-isnt-it/">Homelab is cool, isn’t it?</a>
+          <span class="post-date">18 Feb 2026</span>
+        </li>
+        <li>
+          <a href="../../moving-from-echo-to-net-http/">Moving from Echo framework to net/http standard library in Go</a>
+          <span class="post-date">18 Feb 2026</span>
+          <p>Routing with ServeMux, Handle, and HandleFunc after moving off Echo.</p>
+        </li>
+        <li>
+          <a href="../../6-months-with-aws/">6 months with AWS</a>
+          <span class="post-date">27 Sep 2025 · [wip]</span>
+          <p>Notes from six months with AWS, starting with CLI authentication and IAM policies.</p>
+        </li>
+        <li>
+          <a href="../../write-finite-state-machine/">Learn how to implement finite state machine</a>
+          <span class="post-date">31 Mar 2025</span>
+          <p>Representing states, transitions, events, and callbacks in a reusable state machine.</p>
+        </li>
+        <li>
+          <a href="../../learn-to-write-lexer-and-parser/">Learn to write simple JSON lexer and parer</a>
+          <span class="post-date">23 Mar 2025</span>
+          <p>Notes on turning JSON text into tokens with state functions, then parsing those tokens in Go.</p>
+        </li>
+        <li>
+          <a href="../../first-experience-got-hacked/">My first time got Ransom Attack</a>
+          <span class="post-date">16 Mar 2025</span>
+          <p>A PostgreSQL database went missing twice. The second time, a ransom note was waiting.</p>
+        </li>
+        <li>
+          <a href="../../note-on-working-with-mqtt-mosquitto/">Setup mqtt broker Mosquitto</a>
+          <span class="post-date">16 Mar 2025</span>
+        </li>
+        <li>
+          <a href="../../install-antlr4-on-ubuntu/">How to install antlr4 on Ubuntu 22.04</a>
+          <span class="post-date">16 Feb 2025</span>
+          <p>Setting up ANTLR 4.9.2, Java 11, and the Python runtime on Ubuntu 22.04.</p>
+        </li>
+      </ul>
+      <nav class="paginator" aria-label="Pages">
+        <span>Previous</span>
+        <span>1 / 2</span>
+        <a href="../2/">Next</a>
+      </nav>
     </main>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span> <a href="https://github.com/livensmi1e/space">/github</a> </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
   </body>

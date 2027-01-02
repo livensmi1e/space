@@ -2,25 +2,25 @@
 title: "My first writing"
 date: "2025-01-02"
 time: "02:15 AM"
-description: "This is the first writing of my new blog"
+description: "A first post and a place to try out Markdown while building the blog with Astro."
 tags: ["writing", "blog", "experience"]
 ---
 
 ## Hello
 
-Welcome to my _new blog_ about learning Astro! Here, I will share my learning journey as I build a new website.
+Welcome to a _new blog_ about learning Astro by building a website.
 
 ## Hi
 
-Welcome to my _new blog_ about learning Astro! Here, I will share my learning journey as I build a new website.
+Welcome to a _new blog_ about learning Astro by building a website.
 
 ## Xin chào
 
-Welcome to my _new blog_ about learning Astro! Here, I will share my learning journey as I build a new website.
+Welcome to a _new blog_ about learning Astro by building a website.
 
 ### Chao xìn
 
-Welcome to my _new blog_ about learning Astro! Here, I will share my learning journey as I build a new website.
+Welcome to a _new blog_ about learning Astro by building a website.
 
 ```ts
 import type { GiscusProps } from "@giscus/react";

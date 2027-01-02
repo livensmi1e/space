@@ -2,19 +2,14 @@
 title: "6 months with AWS"
 date: "2025-09-27"
 time: "20:13 PM"
-description: "For the past 6 months, I have had a chance to learn/work with AWS, my first cloud provider platform. Note that I am not favor of this infra or another like GCP, Azure. I just note for myself (and probably you) on using AWS, things I have learned. I guess the valuable point after reading this article is general concepts, ideas on cloud environments."
+description: "Notes from six months with AWS, starting with CLI authentication and IAM policies."
 tags: ["cloud"]
 isDraft: true
 ---
 
 ## CLI
 
-I have completely no idea about this. All I do is blindly copying and following the tutorials/docs. I don't understand what is
-
-- `credentials` file
-- `config` file
-
-When writing this article, I have a chance to read more about this. And this is what I found.
+The tutorials got the AWS CLI working, but they left me with a question. What goes in the `credentials` file, and what belongs in `config`?
 
 Before we can use AWS CLI tool, we have to authenticate against AWS. There are some ways to do it.
 
@@ -48,7 +43,7 @@ sso_region = us-east-1
 sso_registration_scopes = sso:account:access
 ```
 
-After this, we can use `aws sso login --profile profile-name` to request crendentials from IAM Identity Center Server. In this case, `profile-name` can be ommited because of `default`. There is a browser pops up. Finally, I can use CLI to interact with resources.
+Run `aws sso login --profile profile-name` to request credentials from IAM Identity Center. With the `default` profile, the `--profile` option can be omitted. A browser window opens to complete sign-in. The CLI can then access AWS resources.
 
 **Long/short-term crendentials:** Not experience yet :)
 
@@ -59,7 +54,7 @@ Useful resources:
 
 ## IAM
 
-My understandings:
+The basic IAM model so far
 
 - There are concepts of `identity` (User, Role, Account) and `resource` (S3, Lambda Function,...)
 - A policy is a statement that define: **who (identity)** can do **which (action)** to **what (resource)**.

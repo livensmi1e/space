@@ -3,115 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="I realised that I know nothing
-about Go standard libraries, so I try not to use external frameworks and
-write code using as much standard libraries as possible to understand
-what other people say <code>Go std libs are powerful</code>" />
+    <meta name="description" content="Routing with ServeMux, Handle, and
+HandleFunc after moving off Echo." />
     <title>Moving from Echo framework to net/http standard library in
 Go | livensmi1e</title>
     <link rel="icon" href="../../assets/favicon.JPG" />
-    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="../../assets/style.css" />
-
-        <style>
-      html { -webkit-text-size-adjust: 100%; }
-      pre > code.sourceCode { white-space: pre; position: relative; }
-      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-      pre > code.sourceCode > span:empty { height: 1.2em; }
-      .sourceCode { overflow: visible; }
-      code.sourceCode > span { color: inherit; text-decoration: inherit; }
-      div.sourceCode { margin: 1em 0; }
-      pre.sourceCode { margin: 0; }
-      @media screen {
-      div.sourceCode { overflow: auto; }
-      }
-      @media print {
-      pre > code.sourceCode { white-space: pre-wrap; }
-      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-      }
-      pre.numberSource code
-        { counter-reset: source-line 0; }
-      pre.numberSource code > span
-        { position: relative; left: -4em; counter-increment: source-line; }
-      pre.numberSource code > span > a:first-child::before
-        { content: counter(source-line);
-          position: relative; left: -1em; text-align: right; vertical-align: baseline;
-          border: none; display: inline-block;
-          -webkit-touch-callout: none; -webkit-user-select: none;
-          -khtml-user-select: none; -moz-user-select: none;
-          -ms-user-select: none; user-select: none;
-          padding: 0 4px; width: 4em;
-          color: #aaaaaa;
-        }
-      pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-      div.sourceCode
-        {   }
-      @media screen {
-      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-      }
-      code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-      code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-      code span.at { color: #7d9029; } /* Attribute */
-      code span.bn { color: #40a070; } /* BaseN */
-      code span.bu { color: #008000; } /* BuiltIn */
-      code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-      code span.ch { color: #4070a0; } /* Char */
-      code span.cn { color: #880000; } /* Constant */
-      code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-      code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-      code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-      code span.dt { color: #902000; } /* DataType */
-      code span.dv { color: #40a070; } /* DecVal */
-      code span.er { color: #ff0000; font-weight: bold; } /* Error */
-      code span.ex { } /* Extension */
-      code span.fl { color: #40a070; } /* Float */
-      code span.fu { color: #06287e; } /* Function */
-      code span.im { color: #008000; font-weight: bold; } /* Import */
-      code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-      code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-      code span.op { color: #666666; } /* Operator */
-      code span.ot { color: #007020; } /* Other */
-      code span.pp { color: #bc7a00; } /* Preprocessor */
-      code span.sc { color: #4070a0; } /* SpecialChar */
-      code span.ss { color: #bb6688; } /* SpecialString */
-      code span.st { color: #4070a0; } /* String */
-      code span.va { color: #19177c; } /* Variable */
-      code span.vs { color: #4070a0; } /* VerbatimString */
-      code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    </style>
-
     <script src="../../assets/script.js" defer></script>
+
+
   </head>
   <body data-page="post">
     <header class="header">
-      <div class="header__top">
-        <a class="logo" href="../../">livensmi1e</a>
-        <button class="hamburger" type="button">
-          <span class="burger">/open-menu</span>
-          <span class="cancel">/cancel</span>
-        </button>
-      </div>
-
-      <ul class="navbar">
-        <li><a class="navbar__link" href="../../writings/">/writings</a></li>
-        <li><a class="navbar__link" href="../../photos/">/photos</a></li>
-        <li><a class="navbar__link" href="../../ideas/">/ideas</a></li>
-        <li><a class="navbar__link" href="../../misc/">/misc</a></li>
-      </ul>
+      <a class="logo" href="../../">livensmi1e</a>
+      <nav class="navbar" aria-label="Site">
+        <a href="../../writings/">/writings</a>
+        <a href="../../photos/">/photos</a>
+        <a href="../../ideas/">/ideas</a>
+        <a href="../../misc/">/misc</a>
+      </nav>
     </header>
 
-    <div><hr class="divider" /></div>
     <main class="markdown">
       <h1 class="markdown__title">Moving from Echo framework to net/http
 standard library in Go</h1>
-      <div class="markdown__meta">
-        <span>Written at:</span><span>2026-02-18</span><span>|</span
-        ><span>10:37 PM</span>
-      </div>
-      <p class="markdown__desc">I realised that I know nothing about Go
-standard libraries, so I try not to use external frameworks and write
-code using as much standard libraries as possible to understand what
-other people say <code>Go std libs are powerful</code></p>
+      <p class="post-date">2026-02-18</p>
+      <p>Routing with ServeMux, Handle, and HandleFunc after moving off
+Echo.</p>
             <details>
         <summary>Table of Contents</summary>
         <ul>
@@ -126,17 +44,15 @@ other people say <code>Go std libs are powerful</code></p>
         </ul>
       </details>
        <h2 id="why">Why</h2>
-<p>My first experience with backend development in Go is with Echo. It
-is great. But the downside is I understand nothing about the internal
-things. Because every web framework in go depends on net/http, so I
-thinked maybe I should learn net/http.</p>
+<p>Echo was a good way to get started with Go backends. It also left a
+question open. How does routing work in the standard library?</p>
 <p>This article only covers the server side of the package,
 <code>net/http</code> also contains code for client side to make
 request.</p>
 <h2 id="difficulties">Difficulties</h2>
-<p>There are serveral challenges, first is what is ServeMux, then what
-is the different between Handle and HandleFunc, also how to group api
-routes. My buddy gpt and gemini does a great job guiding me.</p>
+<p>The first questions were how <code>ServeMux</code> works, when to use
+<code>Handle</code> or <code>HandleFunc</code>, and how to group API
+routes. GPT and Gemini helped trace those pieces.</p>
 <h2 id="handlers">Handlers</h2>
 <p>Handler is a simple interface defines method to serve http content
 when a pattern is reached:</p>
@@ -191,10 +107,9 @@ like this:</p>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>After defining mux and registering routes, we have one work to do:
 define a HTTP Server.</p>
-<p>HTTP server will have a handler to handle request, by default it will
-use the <code>http.DefaultServeMux</code>. Its job, as I imagine, is to
-listen/manage connections from client, then the routing job belongs to
-the handler.</p>
+<p>The HTTP server handles client connections and passes requests to a
+handler. The handler takes care of routing. If no handler is set, the
+server uses <code>http.DefaultServeMux</code>.</p>
 <p>Let’s look at the struct:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// A Server defines parameters for running an HTTP server.</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">// The zero value for Server is a valid configuration.</span></span>
@@ -240,11 +155,11 @@ implements <code>ServeHTTP</code>, so it is also considered a
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    f<span class="op">(</span>w<span class="op">,</span> r<span class="op">)</span></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <h2 id="future-learnings">Future learnings</h2>
-<p>I would like to spend more time reading the internal code of this
-package as there is so much thing to learn. Understand even just the
-logic of the multiplexer is a wonderful achievement for me :)</p>
+<p>Next up is a closer read of the <code>net/http</code> source.
+Understanding the multiplexer alone would make for a good afternoon.
+:)</p>
 <h2 id="resources">Resources</h2>
-<p>I myself should read these articles:</p>
+<p>Further reading</p>
 <ul>
 <li><a
 href="https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/"
@@ -255,7 +170,7 @@ class="uri">https://blog.birdor.com/go-net-http-internals-deep-dive/</a></li>
 href="https://deepwiki.com/cloudflare/go/5.1-http-client-and-server"
 class="uri">https://deepwiki.com/cloudflare/go/5.1-http-client-and-server</a></li>
 </ul>
-      <script
+      <!-- <script
         src="https://giscus.app/client.js"
         data-repo="livensmi1e/space"
         data-repo-id="R_kgDONjwlNQ"
@@ -269,25 +184,15 @@ class="uri">https://deepwiki.com/cloudflare/go/5.1-http-client-and-server</a></l
         data-lang="en"
         crossorigin="anonymous"
         async
-      ></script>
+      ></script> -->
     </main>
-    <div><hr class="divider" /></div>
     <footer class="footer">
-      <p class="footer__text">livensmi1e &copy; 2026</p>
+      <p>livensmi1e &copy; 2026</p>
       <div class="footer__social">
-        <span>
-          <a href="https://github.com/livensmi1e/space">/github</a>
-        </span>
-        <span>
-          <a href="https://placetohidee.blogspot.com/"> /blogger </a>
-        </span>
-        <span>
-          <a href="https://www.instagram.com/_qb.livensmi1e/">/instagram</a>
-        </span>
+        <a href="https://github.com/livensmi1e/space" target="_blank" rel="noopener noreferrer">/github</a>
+        <a href="https://placetohidee.blogspot.com/" target="_blank" rel="noopener noreferrer">/blogger</a>
+        <a href="https://www.instagram.com/_qb.livensmi1e/" target="_blank" rel="noopener noreferrer">/instagram</a>
       </div>
     </footer>
-
-    <div class="snow" aria-hidden="true">
-    </div>
   </body>
 </html>
