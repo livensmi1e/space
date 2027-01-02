@@ -47,7 +47,7 @@ Code blocks use the shared stylesheet and scroll horizontally when needed.
 - `templates/posts.html`: homepage and Writings layouts. Run `./space.sh build-all` after changing it.
 - Other static pages, such as `site/ideas/index.html`: edit directly.
 - `site/assets/style.css`: styles shared across the site.
-- `site/assets/script.js`: snowfall across the site.
+- `site/assets/script.js`: lì xì wishes, snowfall, petals, and fireworks.
 - `site/assets/gallery.js`: PhotoSwipe initialization, loaded only by galleries.
 - `site/assets/vendor/`: local KaTeX and PhotoSwipe distributions and licenses.
 - `site/assets/images/`: article images and original gallery photographs.

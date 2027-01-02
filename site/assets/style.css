@@ -140,10 +140,11 @@ code:not(pre code) {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--spacing-xs) var(--spacing-lg);
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-xs) 0;
 }
 
 .header {
+  align-items: center;
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -579,6 +580,49 @@ body[data-page="photos/memories"] .desc {
   height: auto;
 }
 
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: min(16rem, calc((100% - var(--width-desktop)) / 2));
+  aspect-ratio: 2 / 1;
+  background: center / contain no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+body::before {
+  left: 0;
+  background-image: url("./images/tet/hoa-mai.webp");
+}
+
+body::after {
+  right: 0;
+  background-image: url("./images/tet/hoa-dao.webp");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caught-wish:not([hidden]) {
+    animation: unfold 180ms ease-out;
+  }
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: scaleY(0.65); }
+}
+
+@media (max-width: 68rem) {
+  body::before,
+  body::after {
+    width: clamp(4.5rem, 20vw, 7rem);
+  }
+
+  .header {
+    padding-top: 3.75rem;
+  }
+}
+
 .logo::before {
   content: "";
   position: absolute;
@@ -609,12 +653,177 @@ body[data-page="photos/memories"] .desc {
   animation: snowfall var(--duration) var(--delay) linear infinite;
 }
 
+.snow .petal {
+  width: 0.5rem;
+  height: 0.7rem;
+  border-radius: 70% 30% 65% 35%;
+  background: #df7f9c;
+  opacity: 0.65;
+  animation-name: petal-fall;
+  animation-timing-function: ease-in-out;
+}
+
+.snow .petal.mai {
+  background: #e9ad2c;
+}
+
 @keyframes snowfall {
   to { transform: translate(1.5rem, calc(100vh + 2rem)) rotate(180deg); }
 }
 
+@keyframes petal-fall {
+  35% { transform: translate(2rem, 35vh) rotate(135deg); }
+  70% { transform: translate(-1.5rem, 70vh) rotate(290deg); }
+  to { transform: translate(3rem, calc(100vh + 2rem)) rotate(440deg); }
+}
+
+.falling-li-xi {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.falling-packet {
+  position: absolute;
+  top: -3.5rem;
+  left: clamp(0.5rem, 5vw, 6rem);
+  width: 2.375rem;
+  height: 2.75rem;
+  padding-top: 0.55rem;
+  border: 1px solid #8b233e;
+  border-radius: 2px;
+  background: #ba2849;
+  color: #ffe398;
+  font: 700 1.125rem / 1 var(--type-code);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: packet-fall 18s -4s linear infinite;
+}
+
+.falling-packet:nth-child(2) {
+  left: auto;
+  right: clamp(0.5rem, 5vw, 6rem);
+  animation-delay: -11s;
+}
+
+.falling-packet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 2px;
+  height: 0.6rem;
+  border-bottom: 1px solid #f1bd54;
+  border-radius: 0 0 50% 50%;
+  background: #c53c50;
+  transform-origin: top center;
+  transition: transform 180ms ease;
+}
+
+.falling-packet:hover,
+.falling-packet[aria-expanded="true"] {
+  animation-play-state: paused;
+}
+
+.falling-packet:focus-visible {
+  top: auto;
+  bottom: var(--spacing-md);
+  animation: none;
+}
+
+.falling-packet[aria-expanded="true"]::before {
+  transform: rotateX(160deg);
+}
+
+@keyframes packet-fall {
+  from { transform: rotate(-12deg); }
+  50% { transform: translate(0.75rem, 50dvh) rotate(12deg); }
+  to { transform: translateY(calc(100dvh + 4rem)) rotate(-10deg); }
+}
+
+.caught-wish {
+  position: fixed;
+  width: min(17rem, calc(100% - 1rem));
+  padding: var(--spacing-sm);
+  border: 1px solid #b54a59;
+  background: #fff7e6;
+  color: #70293a;
+  text-align: center;
+  font: 0.75rem / 1.5 var(--type-code);
+  transform-origin: top center;
+  pointer-events: auto;
+}
+
+.caught-wish button {
+  margin-top: var(--spacing-xs);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.firework-area) * {
+    cursor: auto;
+  }
+
+  .firework-area {
+    cursor: url("./images/tet/spark-cursor.png") 11 11, crosshair;
+  }
+}
+
+.fireworks {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.firework,
+.firework span {
+  position: absolute;
+}
+
+.firework span {
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  color: #b53661;
+  font: 600 1rem / 1 var(--type-code);
+  animation: ascii-burst 850ms steps(8, end) both;
+}
+
+.firework span:nth-child(3n + 2) {
+  color: #a76b10;
+}
+
+.firework span:nth-child(3n + 3) {
+  color: #306895;
+}
+
+@keyframes ascii-burst {
+  0% { transform: scale(0.65); }
+  62% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  to { transform: translate(var(--dx), calc(var(--dy) + 1.25rem)) scale(0.65); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snow {
+  .snow,
+  .fireworks,
+  .falling-packet:nth-child(2) {
     display: none;
+  }
+
+  .falling-packet {
+    top: auto;
+    bottom: var(--spacing-md);
+    animation: none;
+  }
+
+  .falling-packet::before {
+    transition: none;
   }
 }
