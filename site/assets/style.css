@@ -254,10 +254,6 @@ code:not(pre code) {
   color: var(--color-muted);
 }
 
-main.markdown > :is(p:not(:has(img)), ul, ol, blockquote, details) {
-  max-width: 68ch;
-}
-
 .markdown {
   padding-bottom: var(--spacing-md);
 }
